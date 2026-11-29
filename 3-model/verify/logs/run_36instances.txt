@@ -1,0 +1,381 @@
+
+=== ep_Busan2019Tapah_s1  (선박 16척, sha 65a0f9a861c7, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 199.8     247.2      20.6     0.00
+결정론 nominal          178.2     206.3      11.1     0.34
+SAA                  171.5     197.6      11.2     4.58
+로버스트                 182.8     206.1      10.6     2.17
+완전정보                 160.3     183.6       9.4    21.69
+
+=== ep_Busan2020Haishe_s1  (선박 20척, sha b596f7fd138a, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 142.4     197.7      16.0     0.00
+결정론 nominal          144.3     212.1      17.7     0.49
+SAA                  142.5     195.5      14.9     6.41
+로버스트                 142.3     188.3      14.0     3.05
+완전정보                 135.2     165.4      11.1    29.34
+
+=== ep_Gwangyang2023Khanun_s1  (선박 19척, sha 4f0635de7f74, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                  97.7     127.6       9.6     0.00
+결정론 nominal          101.1     140.4      10.3     0.46
+SAA                   99.6     142.2      10.5     6.29
+로버스트                 103.0     135.7      11.0     2.96
+완전정보                  93.6     120.1       7.7    28.52
+
+=== ep_HongKong2022Nalgae_s1  (선박 14척, sha b8e9a932c497, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 136.6     173.4      16.0     0.00
+결정론 nominal          131.8     159.9      12.7     0.32
+SAA                  130.4     154.5      11.7     4.08
+로버스트                 139.7     166.3      12.1     2.04
+완전정보                 122.9     149.1      11.7    19.58
+
+=== ep_HongKong2023Koinu_s1  (선박 13척, sha 97803d641ecd, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 127.6     160.7      16.5     0.00
+결정론 nominal          123.3     167.4      13.5     0.30
+SAA                  120.9     168.4      14.2     3.90
+로버스트                 135.0     169.0      13.4     1.84
+완전정보                 113.5     139.5      11.7    18.43
+
+=== ep_HongKong2023Saola_s1  (선박 19척, sha 29ba116d998e, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 134.7     169.3      13.4     0.00
+결정론 nominal          135.9     162.8      12.7     0.46
+SAA                  133.3     162.0      13.1     6.17
+로버스트                 136.4     166.3      13.4     2.89
+완전정보                 127.3     149.2      10.7    28.59
+
+=== ep_HongKong2025Ragasa_s1  (선박 14척, sha bce6e85dc3c0, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 106.0     133.8      10.6     0.00
+결정론 nominal          106.2     152.3      11.3     0.34
+SAA                  106.8     155.1      11.5     4.47
+로버스트                 108.6     154.3      10.8     2.06
+완전정보                 101.2     133.2       9.8    21.20
+
+=== ep_Kaohsiung2019Bailu_s1  (선박 19척, sha 774c9000992e, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 132.0     160.3      10.2     0.00
+결정론 nominal          131.4     160.3       9.9     0.49
+SAA                  132.4     156.2       9.9     6.48
+로버스트                 133.8     162.4      10.3     3.07
+완전정보                 129.1     154.6       9.6    29.48
+
+=== ep_Kaohsiung2023Haikui_s1  (선박 15척, sha 8bf8476756d0, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 103.7     123.5       8.9     0.00
+결정론 nominal          105.6     131.3       9.2     0.35
+SAA                  103.5     122.6       8.9     4.87
+로버스트                 108.6     129.1       9.9     2.24
+완전정보                 100.0     118.4       7.5    22.62
+
+=== ep_Kaohsiung2023Koinu_s1  (선박 20척, sha aff161446059, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 136.7     158.1       8.7     0.00
+결정론 nominal          139.4     163.7      10.9     0.50
+SAA                  136.7     161.9       8.5     6.77
+로버스트                 136.8     158.3       8.6     3.21
+완전정보                 132.5     150.7       7.8    30.70
+
+=== ep_Kaohsiung2025Danas_s1  (선박 20척, sha 606497ef600e, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 135.6     164.0       9.9     0.00
+결정론 nominal          137.9     171.6      10.4     0.49
+SAA                  136.5     167.6      10.3     6.68
+로버스트                 140.7     165.6      10.1     3.15
+완전정보                 131.5     152.3       8.7    30.66
+
+=== ep_Kaohsiung2025Podul_s1  (선박 22척, sha 763882718298, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 158.3     186.6      10.5     0.00
+결정론 nominal          165.3     188.5      11.7     0.53
+SAA                  159.4     186.1      11.4     7.27
+로버스트                 158.8     186.6      11.0     3.44
+완전정보                 153.1     170.1       8.9    33.03
+
+=== ep_Kaohsiung2026Bavi_s1  (선박 13척, sha 095225762af7, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                  68.5      84.3       5.0     0.00
+결정론 nominal           71.1      90.9       5.8     0.29
+SAA                   68.8      85.3       4.9     4.20
+로버스트                  79.4     100.9       6.7     1.86
+완전정보                  67.1      81.0       4.5    19.54
+
+=== ep_Kaohsiung2026Champi_s1  (선박 19척, sha 04ce6c95c574, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 134.7     160.6       9.4     0.00
+결정론 nominal          137.3     169.3      10.6     0.47
+SAA                  136.0     159.1       9.2     6.39
+로버스트                 140.4     160.3      10.0     2.99
+완전정보                 130.3     155.2       8.7    29.01
+
+=== ep_Kobe2019Krosa_s1  (선박 14척, sha ae4f5e04122f, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                  85.8     109.3       9.0     0.00
+결정론 nominal           91.4     123.1      10.8     0.32
+SAA                   87.2     122.9      10.1     4.36
+로버스트                  88.5     118.2       9.5     2.02
+완전정보                  76.0      95.1       6.1    20.66
+
+=== ep_Kobe2022Nanmad_s1  (선박 13척, sha 5d5f85b7c976, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                  61.4      84.3       6.7     0.00
+결정론 nominal           66.4      88.2       6.9     0.31
+SAA                   64.3      92.9       7.9     4.19
+로버스트                  66.3      85.6       6.8     1.98
+완전정보                  58.9      80.0       5.4    19.94
+
+=== ep_Kobe2023Lan_s1  (선박 24척, sha bac786f1dac5, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 174.4     243.5      24.0     0.00
+결정론 nominal          174.3     241.7      23.2     0.56
+SAA                  167.2     227.8      18.9     7.53
+로버스트                 178.1     221.0      16.2     3.60
+완전정보                 146.5     188.0      14.6    34.53
+
+=== ep_Ningbo2019Lekima_s1  (선박 10척, sha 9afca07d24e2, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 105.5     140.5      12.8     0.00
+결정론 nominal          105.5     140.5      12.8     0.22
+SAA                  102.0     140.5      11.2     2.95
+로버스트                 103.0     132.1       9.3     1.39
+완전정보                  99.3     126.2       9.7    14.33
+
+=== ep_Ningbo2019Tapah_s1  (선박 16척, sha 15dc046c2565, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 127.0     157.4      10.5     0.00
+결정론 nominal          127.7     157.3      10.4     0.37
+SAA                  126.6     157.3       9.9     5.03
+로버스트                 131.1     155.2      11.1     2.36
+완전정보                 121.7     154.3       9.6    23.52
+
+=== ep_Ningbo2022Muifa_s1  (선박 11척, sha ffeeb060b30d, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 109.5     162.5      14.4     0.00
+결정론 nominal          109.5     162.5      14.4     0.25
+SAA                  107.5     158.1      13.0     3.32
+로버스트                 107.5     134.3      10.5     1.53
+완전정보                 103.2     128.4       9.7    15.57
+
+=== ep_Ningbo2026Champi_s1  (선박 15척, sha 61e597258e11, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 120.8     151.9      10.4     0.00
+결정론 nominal          122.7     155.6      11.4     0.36
+SAA                  122.4     155.1      11.5     4.75
+로버스트                 121.4     154.7      10.5     2.23
+완전정보                 117.4     148.4       9.5    22.22
+
+=== ep_Osaka2019Krosa_s1  (선박 12척, sha 291d162a97b0, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 161.0     193.7      16.8     0.00
+결정론 nominal          152.7     183.3      12.7     0.26
+SAA                  149.7     182.6      14.0     3.46
+로버스트                 150.9     178.8      11.4     1.63
+완전정보                 143.4     166.7      11.8    17.05
+
+=== ep_Osaka2023Lan_s1  (선박 19척, sha 77174012d4ab, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 316.2     404.8      37.4     0.00
+결정론 nominal          263.9     321.5      20.9     0.41
+SAA                  260.9     317.5      19.7     5.71
+로버스트                 274.9     330.7      23.2     2.65
+완전정보                 246.9     307.9      20.5    26.23
+
+=== ep_Shanghai2019Mitag_s1  (선박 17척, sha 514867d5903b, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 194.7     252.1      23.9     0.00
+결정론 nominal          180.1     206.1      11.8     0.38
+SAA                  179.8     225.9      15.9     5.40
+로버스트                 187.4     217.7      14.6     2.48
+완전정보                 170.3     198.7      13.4    24.55
+
+=== ep_Shanghai2022Muifa_s1  (선박 18척, sha 26c4275a8f07, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 188.4     247.4      20.5     0.00
+결정론 nominal          177.0     219.3      15.2     0.42
+SAA                  177.6     219.4      16.1     5.87
+로버스트                 183.1     212.3      11.8     2.80
+완전정보                 170.8     205.8      14.2    27.07
+
+=== ep_Shanghai2025Comay_s1  (선박 19척, sha c0578c66219e, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 194.2     264.2      21.3     0.00
+결정론 nominal          185.4     233.1      16.3     0.44
+SAA                  182.8     239.7      16.7     6.07
+로버스트                 186.6     217.6      11.5     2.81
+완전정보                 172.3     209.1      12.5    27.60
+
+=== ep_Shanghai2026Champi_s1  (선박 15척, sha 8c7dce54b94c, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 320.3     399.9      32.7     0.00
+결정론 nominal          258.9     305.8      19.3     0.31
+SAA                  255.5     309.4      18.6     4.19
+로버스트                 260.2     308.4      18.7     1.95
+완전정보                 242.7     281.1      16.2    19.31
+
+=== ep_Tokyo2019Hagibi_s1  (선박 15척, sha 6c7119baedd6, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                  74.2      86.2       5.6     0.00
+결정론 nominal           76.7      92.0       6.1     0.35
+SAA                   73.9      86.2       5.4     4.91
+로버스트                  76.2      92.0       6.2     2.27
+완전정보                  73.5      85.2       5.2    22.46
+
+=== ep_Tokyo2026Dujuan_s1  (선박 14척, sha 40a400583fc9, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                  72.7      86.9       6.1     0.00
+결정론 nominal           74.3      88.0       6.0     0.34
+SAA                   73.0      87.5       6.7     4.56
+로버스트                  74.3      88.0       6.0     2.11
+완전정보                  71.2      83.6       6.0    21.28
+
+=== ep_Xiamen2021Lupit_s1  (선박 12척, sha 1d34bbe78b6b, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                  93.3     122.9      13.5     0.00
+결정론 nominal           92.1     114.7       9.9     0.27
+SAA                   90.0     114.4      11.2     3.61
+로버스트                 105.5     128.0       8.4     1.62
+완전정보                  81.8     102.7       9.3    17.24
+
+=== ep_Xiamen2023Haikui_s1  (선박 19척, sha 4259655cc738, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 277.1     328.2      23.7     0.00
+결정론 nominal          257.5     304.1      20.6     0.40
+SAA                  249.2     288.0      18.1     5.45
+로버스트                 253.9     287.5      15.2     2.54
+완전정보                 224.8     260.5      16.0    25.19
+
+=== ep_Xiamen2025Fungwo_s1  (선박 16척, sha b0378a9d4455, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                  92.2     119.7       8.7     0.00
+결정론 nominal           95.4     128.0      10.2     0.38
+SAA                   91.6     115.6       8.5     5.15
+로버스트                  92.2     119.7       8.7     2.40
+완전정보                  85.8     108.7       6.9    23.99
+
+=== ep_Yokohama2020Chanho_s1  (선박 16척, sha 797b4f325cf9, 실현 60개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 106.3     136.6      14.3     0.00
+결정론 nominal          103.9     149.0      12.7     0.36
+SAA                   98.3     131.2      10.3     4.96
+로버스트                 100.6     125.0      10.3     2.32
+완전정보                  90.6     105.3       8.2    22.92
+
+=== sample_rho60_close24_s1  (선박 20척, sha 5c203f6e1f9f, 실현 20개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 414.3     460.4      23.6     0.00
+결정론 nominal          377.7     412.4      18.9     0.40
+SAA                  379.6     419.0      20.2     5.55
+로버스트                 382.1     418.5      19.2     2.55
+완전정보                 363.6     403.2      17.0     8.57
+
+=== sample_rho75_close24_s2  (선박 25척, sha 1e4a7a23caf6, 실현 20개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                 738.1     823.9      55.2     0.00
+결정론 nominal          559.7     614.8      31.1     0.49
+SAA                  552.3     611.2      33.3     6.84
+로버스트                 552.7     612.9      35.2     3.22
+완전정보                 536.3     590.4      31.7    10.38
+
+=== sample_rho90_close48_s3  (선박 29척, sha 01f2c94cd6da, 실현 20개) ===
+방법                      평균        최악      표준편차    계획(s)
+FCFS                1481.3    1668.6      82.1     0.00
+결정론 nominal         1005.0    1052.8      21.8     0.55
+SAA                  990.7    1025.7      22.5     7.72
+로버스트                 996.3    1038.1      20.9     3.53
+완전정보                 973.0    1013.2      20.7    11.56
+
+저장: /private/tmp/claude-501/-Users-isanghu-Desktop-stormberth-robust-optimization/71b12be1-3611-4c0c-b128-822ae2ccc446/scratchpad/allfour/3-model/output/results.csv
+
+[정리 점검 ①] 완전정보 <= SAA  — 진짜 하한. 깨지면 버그
+  OK  ep_Busan2019Tapah_s1: 완전정보 160.3 <= SAA 171.5
+  OK  ep_Busan2020Haishe_s1: 완전정보 135.2 <= SAA 142.5
+  OK  ep_Gwangyang2023Khanun_s1: 완전정보 93.6 <= SAA 99.6
+  OK  ep_HongKong2022Nalgae_s1: 완전정보 122.9 <= SAA 130.4
+  OK  ep_HongKong2023Koinu_s1: 완전정보 113.5 <= SAA 120.9
+  OK  ep_HongKong2023Saola_s1: 완전정보 127.3 <= SAA 133.3
+  OK  ep_HongKong2025Ragasa_s1: 완전정보 101.2 <= SAA 106.8
+  OK  ep_Kaohsiung2019Bailu_s1: 완전정보 129.1 <= SAA 132.4
+  OK  ep_Kaohsiung2023Haikui_s1: 완전정보 100.0 <= SAA 103.5
+  OK  ep_Kaohsiung2023Koinu_s1: 완전정보 132.5 <= SAA 136.7
+  OK  ep_Kaohsiung2025Danas_s1: 완전정보 131.5 <= SAA 136.5
+  OK  ep_Kaohsiung2025Podul_s1: 완전정보 153.1 <= SAA 159.4
+  OK  ep_Kaohsiung2026Bavi_s1: 완전정보 67.1 <= SAA 68.8
+  OK  ep_Kaohsiung2026Champi_s1: 완전정보 130.3 <= SAA 136.0
+  OK  ep_Kobe2019Krosa_s1: 완전정보 76.0 <= SAA 87.2
+  OK  ep_Kobe2022Nanmad_s1: 완전정보 58.9 <= SAA 64.3
+  OK  ep_Kobe2023Lan_s1: 완전정보 146.5 <= SAA 167.2
+  OK  ep_Ningbo2019Lekima_s1: 완전정보 99.3 <= SAA 102.0
+  OK  ep_Ningbo2019Tapah_s1: 완전정보 121.7 <= SAA 126.6
+  OK  ep_Ningbo2022Muifa_s1: 완전정보 103.2 <= SAA 107.5
+  OK  ep_Ningbo2026Champi_s1: 완전정보 117.4 <= SAA 122.4
+  OK  ep_Osaka2019Krosa_s1: 완전정보 143.4 <= SAA 149.7
+  OK  ep_Osaka2023Lan_s1: 완전정보 246.9 <= SAA 260.9
+  OK  ep_Shanghai2019Mitag_s1: 완전정보 170.3 <= SAA 179.8
+  OK  ep_Shanghai2022Muifa_s1: 완전정보 170.8 <= SAA 177.6
+  OK  ep_Shanghai2025Comay_s1: 완전정보 172.3 <= SAA 182.8
+  OK  ep_Shanghai2026Champi_s1: 완전정보 242.7 <= SAA 255.5
+  OK  ep_Tokyo2019Hagibi_s1: 완전정보 73.5 <= SAA 73.9
+  OK  ep_Tokyo2026Dujuan_s1: 완전정보 71.2 <= SAA 73.0
+  OK  ep_Xiamen2021Lupit_s1: 완전정보 81.8 <= SAA 90.0
+  OK  ep_Xiamen2023Haikui_s1: 완전정보 224.8 <= SAA 249.2
+  OK  ep_Xiamen2025Fungwo_s1: 완전정보 85.8 <= SAA 91.6
+  OK  ep_Yokohama2020Chanho_s1: 완전정보 90.6 <= SAA 98.3
+  OK  sample_rho60_close24_s1: 완전정보 363.6 <= SAA 379.6
+  OK  sample_rho75_close24_s2: 완전정보 536.3 <= SAA 552.3
+  OK  sample_rho90_close48_s3: 완전정보 973.0 <= SAA 990.7
+  -> 36/36 통과
+
+[참고 ②] SAA <= nominal  — 정리가 아니다. 역전해도 버그가 아니다
+  역전 ep_HongKong2025Ragasa_s1: SAA 106.8 > nominal 106.2  (+0.57%)
+  역전 ep_Kaohsiung2019Bailu_s1: SAA 132.4 > nominal 131.4  (+0.77%)
+  역전 ep_Shanghai2022Muifa_s1: SAA 177.6 > nominal 177.0  (+0.31%)
+  역전 sample_rho60_close24_s1: SAA 379.6 > nominal 377.7  (+0.50%)
+  -> 32/36 성립, 4건 역전 (휴리스틱 탐색 + 표본 외 평가에서는 정상)
+
+[참고] FCFS 대비 — 정리가 아니다. 음수면 과적합 신호
+  ep_Busan2019Tapah_s1: nominal +10.8%  robust  +8.5%  saa +14.1%  perfect +19.8%
+  ep_Busan2020Haishe_s1: nominal  -1.4%  robust  +0.0%  saa  -0.1%  perfect  +5.0%
+  ep_Gwangyang2023Khanun_s1: nominal  -3.5%  robust  -5.5%  saa  -1.9%  perfect  +4.2%
+  ep_HongKong2022Nalgae_s1: nominal  +3.5%  robust  -2.3%  saa  +4.5%  perfect +10.0%
+  ep_HongKong2023Koinu_s1: nominal  +3.4%  robust  -5.8%  saa  +5.2%  perfect +11.0%
+  ep_HongKong2023Saola_s1: nominal  -0.9%  robust  -1.2%  saa  +1.1%  perfect  +5.5%
+  ep_HongKong2025Ragasa_s1: nominal  -0.2%  robust  -2.5%  saa  -0.7%  perfect  +4.5%
+  ep_Kaohsiung2019Bailu_s1: nominal  +0.5%  robust  -1.4%  saa  -0.3%  perfect  +2.2%
+  ep_Kaohsiung2023Haikui_s1: nominal  -1.8%  robust  -4.7%  saa  +0.2%  perfect  +3.6%
+  ep_Kaohsiung2023Koinu_s1: nominal  -2.0%  robust  -0.1%  saa  -0.1%  perfect  +3.0%
+  ep_Kaohsiung2025Danas_s1: nominal  -1.7%  robust  -3.7%  saa  -0.6%  perfect  +3.1%
+  ep_Kaohsiung2025Podul_s1: nominal  -4.4%  robust  -0.4%  saa  -0.7%  perfect  +3.2%
+  ep_Kaohsiung2026Bavi_s1: nominal  -3.8%  robust -16.0%  saa  -0.5%  perfect  +2.1%
+  ep_Kaohsiung2026Champi_s1: nominal  -1.9%  robust  -4.2%  saa  -1.0%  perfect  +3.3%
+  ep_Kobe2019Krosa_s1: nominal  -6.6%  robust  -3.2%  saa  -1.7%  perfect +11.4%
+  ep_Kobe2022Nanmad_s1: nominal  -8.2%  robust  -8.0%  saa  -4.7%  perfect  +4.2%
+  ep_Kobe2023Lan_s1: nominal  +0.0%  robust  -2.1%  saa  +4.1%  perfect +16.0%
+  ep_Ningbo2019Lekima_s1: nominal  +0.0%  robust  +2.3%  saa  +3.3%  perfect  +5.8%
+  ep_Ningbo2019Tapah_s1: nominal  -0.5%  robust  -3.2%  saa  +0.3%  perfect  +4.2%
+  ep_Ningbo2022Muifa_s1: nominal  +0.0%  robust  +1.7%  saa  +1.7%  perfect  +5.7%
+  ep_Ningbo2026Champi_s1: nominal  -1.6%  robust  -0.5%  saa  -1.3%  perfect  +2.8%
+  ep_Osaka2019Krosa_s1: nominal  +5.2%  robust  +6.3%  saa  +7.0%  perfect +10.9%
+  ep_Osaka2023Lan_s1: nominal +16.5%  robust +13.1%  saa +17.5%  perfect +21.9%
+  ep_Shanghai2019Mitag_s1: nominal  +7.5%  robust  +3.8%  saa  +7.6%  perfect +12.5%
+  ep_Shanghai2022Muifa_s1: nominal  +6.0%  robust  +2.8%  saa  +5.7%  perfect  +9.4%
+  ep_Shanghai2025Comay_s1: nominal  +4.5%  robust  +3.9%  saa  +5.8%  perfect +11.3%
+  ep_Shanghai2026Champi_s1: nominal +19.2%  robust +18.8%  saa +20.2%  perfect +24.2%
+  ep_Tokyo2019Hagibi_s1: nominal  -3.5%  robust  -2.8%  saa  +0.3%  perfect  +0.9%
+  ep_Tokyo2026Dujuan_s1: nominal  -2.3%  robust  -2.3%  saa  -0.5%  perfect  +2.1%
+  ep_Xiamen2021Lupit_s1: nominal  +1.4%  robust -13.0%  saa  +3.5%  perfect +12.3%
+  ep_Xiamen2023Haikui_s1: nominal  +7.0%  robust  +8.4%  saa +10.0%  perfect +18.9%
+  ep_Xiamen2025Fungwo_s1: nominal  -3.5%  robust  -0.1%  saa  +0.7%  perfect  +7.0%
+  ep_Yokohama2020Chanho_s1: nominal  +2.3%  robust  +5.4%  saa  +7.5%  perfect +14.8%
+  sample_rho60_close24_s1: nominal  +8.8%  robust  +7.8%  saa  +8.4%  perfect +12.3%
+  sample_rho75_close24_s2: nominal +24.2%  robust +25.1%  saa +25.2%  perfect +27.3%
+  sample_rho90_close48_s3: nominal +32.2%  robust +32.7%  saa +33.1%  perfect +34.3%
+
+[짝지은 비교] FCFS 대비 절감 — 같은 실현끼리 짝지어 t 검정
+  방법              절감률       t      이긴 인스턴스
+  nominal       2.92%    2.05       17/36
+  robust        1.60%    1.02       15/36
+  saa           4.82%    3.53       23/36
+  perfect       9.74%    7.27       36/36

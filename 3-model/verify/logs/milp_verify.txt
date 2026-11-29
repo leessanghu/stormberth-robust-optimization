@@ -1,0 +1,42 @@
+실제 인스턴스 33건, 선박 10~24척, time_limit 300s, horizon = t_reopen+240h (C10 비구속)
+
+   10척 ep_Ningbo2019Lekima_s1           MILP     6.1s 최적증명  평가   128.71h | 휴리스틱   132.38h  gap  +2.85%
+   11척 ep_Ningbo2022Muifa_s1            MILP    13.3s 최적증명  평가   136.91h | 휴리스틱   139.56h  gap  +1.93%
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+   12척 ep_Osaka2019Krosa_s1             MILP   300.0s 시간초과  평가   253.04h | 휴리스틱   210.11h  gap -16.97%
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+   12척 ep_Xiamen2021Lupit_s1            MILP   300.0s 시간초과  평가   137.62h | 휴리스틱   120.44h  gap -12.48%
+   13척 ep_HongKong2023Koinu_s1          MILP   102.1s 최적증명  평가   157.64h | 휴리스틱   160.25h  gap  +1.66%
+   13척 ep_Kaohsiung2026Bavi_s1          MILP     5.0s 최적증명  평가    97.34h | 휴리스틱    99.92h  gap  +2.65%
+   13척 ep_Kobe2022Nanmad_s1             MILP    20.4s 최적증명  평가    88.10h | 휴리스틱    90.85h  gap  +3.12%
+   14척 ep_HongKong2022Nalgae_s1         MILP   300.0s 시간초과  평가   218.75h | 휴리스틱   176.08h  gap -19.51%
+   14척 ep_HongKong2025Ragasa_s1         MILP   137.0s 최적증명  평가   156.95h | 휴리스틱   161.76h  gap  +3.07%
+   14척 ep_Kobe2019Krosa_s1              MILP   300.0s 시간초과  평가   147.24h | 휴리스틱   127.67h  gap -13.29%
+   14척 ep_Tokyo2026Dujuan_s1            MILP     4.0s 최적증명  평가   101.50h | 휴리스틱   101.60h  gap  +0.10%
+   15척 ep_Kaohsiung2023Haikui_s1        MILP    17.7s 최적증명  평가   140.83h | 휴리스틱   142.95h  gap  +1.51%
+   15척 ep_Ningbo2026Champi_s1           MILP    30.9s 최적증명  평가   164.90h | 휴리스틱   166.81h  gap  +1.15%
+   15척 ep_Shanghai2026Champi_s1         MILP   302.1s 시간초과  평가   346.91h | 휴리스틱   312.88h  gap  -9.81%
+   15척 ep_Tokyo2019Hagibi_s1            MILP     0.2s 최적증명  평가   100.06h | 휴리스틱   100.72h  gap  +0.66%
+   16척 ep_Busan2019Tapah_s1             MILP   300.0s 시간초과  평가   285.73h | 휴리스틱   212.94h  gap -25.47%
+   16척 ep_Ningbo2019Tapah_s1            MILP    14.6s 최적증명  평가   171.10h | 휴리스틱   168.13h  gap  -1.74%
+   16척 ep_Xiamen2025Fungwo_s1           MILP   300.0s 시간초과  평가   146.74h | 휴리스틱   136.05h  gap  -7.28%
+   16척 ep_Yokohama2020Chanho_s1         MILP   300.0s 시간초과  평가   178.68h | 휴리스틱   148.03h  gap -17.16%
+   17척 ep_Shanghai2019Mitag_s1          MILP   300.0s 시간초과  평가   263.67h | 휴리스틱   246.33h  gap  -6.58%
+   18척 ep_Shanghai2022Muifa_s1          MILP   179.2s 최적증명  평가   247.31h | 휴리스틱   245.80h  gap  -0.61%
+   19척 ep_Gwangyang2023Khanun_s1        MILP    52.9s 최적증명  평가   143.41h | 휴리스틱   141.77h  gap  -1.14%
+   19척 ep_HongKong2023Saola_s1          MILP   300.0s 시간초과  평가   362.97h | 휴리스틱   199.25h  gap -45.11%
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+   19척 ep_Kaohsiung2019Bailu_s1         MILP   159.3s 최적증명  평가   186.00h | 휴리스틱   185.50h  gap  -0.27%
+   19척 ep_Kaohsiung2026Champi_s1        MILP   300.0s 시간초과  평가   187.30h | 휴리스틱   186.29h  gap  -0.54%
+   19척 ep_Osaka2023Lan_s1               MILP   300.0s 시간초과  평가   593.80h | 휴리스틱   378.84h  gap -36.20%
+   19척 ep_Shanghai2025Comay_s1          MILP   300.0s 시간초과  평가   309.92h | 휴리스틱   263.93h  gap -14.84%
+   19척 ep_Xiamen2023Haikui_s1           MILP   300.1s 시간초과  평가   465.93h | 휴리스틱   325.35h  gap -30.17%
+   20척 ep_Busan2020Haishe_s1            MILP   300.0s 시간초과  평가   200.27h | 휴리스틱   189.57h  gap  -5.34%
+   20척 ep_Kaohsiung2023Koinu_s1         MILP   300.0s 시간초과  평가   246.56h | 휴리스틱   194.46h  gap -21.13%
+   20척 ep_Kaohsiung2025Danas_s1         MILP   300.0s 시간초과  평가   203.77h | 휴리스틱   189.25h  gap  -7.13%
+   22척 ep_Kaohsiung2025Podul_s1         MILP   300.0s 시간초과  평가   251.52h | 휴리스틱   223.74h  gap -11.04%
+   24척 ep_Kobe2023Lan_s1                MILP   300.1s 시간초과  평가   344.03h | 휴리스틱   266.30h  gap -22.59%
+
+[요약] 33건 중 최적증명 14건, 최대 19척
+  gap 33건: 평균 -9.32%, 중앙값 -6.58%, 최대 +3.12%, 최소 -45.11%

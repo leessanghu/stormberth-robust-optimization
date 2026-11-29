@@ -6,3 +6,8 @@ __pycache__/
 *.pyc
 .DS_Store
 3-model/output/
+# 단, 논문·발표에 쓰는 집계 결과는 추적한다 (수 KB)
+!3-model/output/
+3-model/output/*
+!3-model/output/results_real33.csv
+!3-model/output/milp_verify.csv
