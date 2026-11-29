@@ -120,7 +120,7 @@ h34 는 상륙일·이튿날 모두 단조 증가합니다. 둘의 상관은 0.2
 | [`1-typhoon/`](1-typhoon/) | 항만이 강풍에 노출된 시간 계산 (IBTrACS) | [README](1-typhoon/README.md) |
 | [`2-port/`](2-port/) | 23개항 패널 이중차분으로 태풍 전후 병목 추정 | [README](2-port/README.md) |
 | [`3-model/`](3-model/) | 선석·크레인 배정 최적화 — 5개 방법 + MILP | [README](3-model/README.md) |
-| [`docs/`](docs/) | 결과 요약, 수집 명세 | [findings](docs/findings.md) |
+| [`docs/`](docs/) | 결과 요약, **날짜 매칭 방식**, 수집 명세 | [findings](docs/findings.md) · [date-matching](docs/date-matching.md) |
 | [`proposal/`](proposal/) | 제안서 | |
 
 1·2단계 폴더는 `scripts/`(코드) · `data/`(원본) · `output/`(결과 CSV)로 같은 모양입니다.

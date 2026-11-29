@@ -5,6 +5,9 @@
 
 ---
 
+> **날짜 맞추기**: 노출일과 PortWatch 날짜를 붙이는 방식은
+> [`docs/date-matching.md`](../docs/date-matching.md) 에 정리돼 있습니다.
+
 ## 데이터 — IMF PortWatch
 
 전 세계 선박 9만 척의 AIS 신호를 집계한 **일별 항만활동** 데이터입니다. 무료, 가입 불필요.

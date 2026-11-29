@@ -8,6 +8,9 @@ README에 적힌 숫자가 어디서 나왔는지 따라가려면 여기를 보�
 
 ---
 
+> 인스턴스의 폐쇄일을 PortWatch 날짜와 어떻게 맞췄는지는
+> [`docs/date-matching.md`](../../docs/date-matching.md) 를 보세요.
+
 ## 바로 돌려보기
 
 ```bash
