@@ -1,7 +1,7 @@
 """노출일을 -1/0/+1 일 밀면 사건연구 계수가 얼마나 움직이나.
 panel_build.py 의 로직을 그대로 베끼고, 노출 날짜에만 shift 를 준다."""
 import sys, pathlib, pandas as pd, numpy as np
-ROOT = pathlib.Path("/Users/isanghu/Desktop/stormberth-robust-optimization")
+ROOT = pathlib.Path(__file__).resolve().parents[2]   # 2-port/scripts/ -> 저장소 루트
 sys.path.insert(0, str(ROOT / "2-port/scripts"))
 import panel_build as pb, panel_did as pd_
 

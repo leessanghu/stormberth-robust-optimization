@@ -17,7 +17,7 @@ for b in re.split(r"^=== ",txt,flags=re.M)[1:]:
             if line.startswith(k):
                 p=line[len(k):].split(); d[v]=float(p[0])
     if len(d)==5: rows.append((m.group(1),int(m.group(2)),d))
-INST=pathlib.Path("/Users/isanghu/Desktop/stormberth-robust-optimization/3-model/instances")
+INST=_HERE.parent / "instances"              # 3-model/verify/ -> 3-model/instances
 def rho(n):
     f=INST/f"{n}.json"
     if not f.exists(): return None
