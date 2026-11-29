@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" font-family="-apple-system,BlinkMacSystemFont,AppleSDGothicNeo-Regular,sans-serif">
+<style>.ax{stroke:#9aa0a6;stroke-width:1}.gr{stroke:#e3e5e8;stroke-width:1}.tl{fill:#5f6368;font-size:11px}.lb{fill:#3c4043;font-size:12.5px}.ti{fill:#202124;font-size:15px;font-weight:600}.dot{fill:#1a73e8;fill-opacity:.72}.fit{stroke:#d93025;stroke-width:2.2;fill:none}.be{stroke:#d93025;stroke-width:1.2;stroke-dasharray:5 4}.zero{stroke:#80868b;stroke-width:1.2;stroke-dasharray:3 3}@media (prefers-color-scheme:dark){.tl{fill:#9aa0a6}.lb{fill:#c9ccd1}.ti{fill:#e8eaed}.gr{stroke:#35373b}.ax{stroke:#5f6368}.dot{fill:#8ab4f8}.fit{stroke:#f28b82}.be{stroke:#f28b82}}</style>
+<rect width="760" height="460" fill="none"/>
+<line class="gr" x1="112.5" y1="44" x2="112.5" y2="404"/>
+<text class="tl" x="112.5" y="420" text-anchor="middle">0.4</text>
+<line class="gr" x1="201.6" y1="44" x2="201.6" y2="404"/>
+<text class="tl" x="201.6" y="420" text-anchor="middle">0.6</text>
+<line class="gr" x1="290.7" y1="44" x2="290.7" y2="404"/>
+<text class="tl" x="290.7" y="420" text-anchor="middle">0.8</text>
+<line class="gr" x1="379.7" y1="44" x2="379.7" y2="404"/>
+<text class="tl" x="379.7" y="420" text-anchor="middle">1.0</text>
+<line class="gr" x1="468.8" y1="44" x2="468.8" y2="404"/>
+<text class="tl" x="468.8" y="420" text-anchor="middle">1.2</text>
+<line class="gr" x1="557.9" y1="44" x2="557.9" y2="404"/>
+<text class="tl" x="557.9" y="420" text-anchor="middle">1.4</text>
+<line class="gr" x1="646.9" y1="44" x2="646.9" y2="404"/>
+<text class="tl" x="646.9" y="420" text-anchor="middle">1.6</text>
+<line class="gr" x1="736.0" y1="44" x2="736.0" y2="404"/>
+<text class="tl" x="736.0" y="420" text-anchor="middle">1.8</text>
+<line class="gr" x1="68" y1="404.0" x2="736" y2="404.0"/>
+<text class="tl" x="60" y="408.0" text-anchor="end">-10%</text>
+<line class="gr" x1="68" y1="352.6" x2="736" y2="352.6"/>
+<text class="tl" x="60" y="356.6" text-anchor="end">-5%</text>
+<line class="gr" x1="68" y1="301.1" x2="736" y2="301.1"/>
+<text class="tl" x="60" y="305.1" text-anchor="end">+0%</text>
+<line class="gr" x1="68" y1="249.7" x2="736" y2="249.7"/>
+<text class="tl" x="60" y="253.7" text-anchor="end">+5%</text>
+<line class="gr" x1="68" y1="198.3" x2="736" y2="198.3"/>
+<text class="tl" x="60" y="202.3" text-anchor="end">+10%</text>
+<line class="gr" x1="68" y1="146.9" x2="736" y2="146.9"/>
+<text class="tl" x="60" y="150.9" text-anchor="end">+15%</text>
+<line class="gr" x1="68" y1="95.4" x2="736" y2="95.4"/>
+<text class="tl" x="60" y="99.4" text-anchor="end">+20%</text>
+<line class="gr" x1="68" y1="44.0" x2="736" y2="44.0"/>
+<text class="tl" x="60" y="48.0" text-anchor="end">+25%</text>
+<line class="zero" x1="68" y1="301.1" x2="736" y2="301.1"/>
+<line class="fit" x1="68.0" y1="340.5" x2="736.0" y2="138.6"/>
+<line class="be" x1="198.1" y1="404.0" x2="198.1" y2="52"/>
+<text class="lb" x="204.1" y="64" fill="#d93025">손익분기 ρ=0.59</text>
+<circle class="dot" cx="441.2" cy="155.5" r="5"><title>ep_Busan2019Tapah_s1 (16척)  ρ=1.14  절감 +14.2%</title></circle>
+<circle class="dot" cx="246.0" cy="301.9" r="5"><title>ep_Busan2020Haishe_s1 (20척)  ρ=0.70  절감 -0.1%</title></circle>
+<circle class="dot" cx="194.4" cy="321.1" r="5"><title>ep_Gwangyang2023Khanun_s1 (19척)  ρ=0.58  절감 -1.9%</title></circle>
+<circle class="dot" cx="498.4" cy="254.5" r="5"><title>ep_HongKong2022Nalgae_s1 (14척)  ρ=1.27  절감 +4.5%</title></circle>
+<circle class="dot" cx="468.1" cy="247.1" r="5"><title>ep_HongKong2023Koinu_s1 (13척)  ρ=1.20  절감 +5.3%</title></circle>
+<circle class="dot" cx="284.6" cy="290.5" r="5"><title>ep_HongKong2023Saola_s1 (19척)  ρ=0.79  절감 +1.0%</title></circle>
+<circle class="dot" cx="216.4" cy="308.9" r="5"><title>ep_HongKong2025Ragasa_s1 (14척)  ρ=0.63  절감 -0.8%</title></circle>
+<circle class="dot" cx="300.7" cy="304.3" r="5"><title>ep_Kaohsiung2019Bailu_s1 (19척)  ρ=0.82  절감 -0.3%</title></circle>
+<circle class="dot" cx="175.0" cy="299.2" r="5"><title>ep_Kaohsiung2023Haikui_s1 (15척)  ρ=0.54  절감 +0.2%</title></circle>
+<circle class="dot" cx="304.7" cy="301.1" r="5"><title>ep_Kaohsiung2023Koinu_s1 (20척)  ρ=0.83  절감 +0.0%</title></circle>
+<circle class="dot" cx="304.7" cy="308.0" r="5"><title>ep_Kaohsiung2025Danas_s1 (20척)  ρ=0.83  절감 -0.7%</title></circle>
+<circle class="dot" cx="335.8" cy="308.3" r="5"><title>ep_Kaohsiung2025Podul_s1 (22척)  ρ=0.90  절감 -0.7%</title></circle>
+<circle class="dot" cx="133.9" cy="305.6" r="5"><title>ep_Kaohsiung2026Bavi_s1 (13척)  ρ=0.45  절감 -0.4%</title></circle>
+<circle class="dot" cx="300.7" cy="311.1" r="5"><title>ep_Kaohsiung2026Champi_s1 (19척)  ρ=0.82  절감 -1.0%</title></circle>
+<circle class="dot" cx="146.7" cy="317.9" r="5"><title>ep_Kobe2019Krosa_s1 (14척)  ρ=0.48  절감 -1.6%</title></circle>
+<circle class="dot" cx="109.9" cy="349.7" r="5"><title>ep_Kobe2022Nanmad_s1 (13척)  ρ=0.39  절감 -4.7%</title></circle>
+<circle class="dot" cx="267.9" cy="258.7" r="5"><title>ep_Kobe2023Lan_s1 (24척)  ρ=0.75  절감 +4.1%</title></circle>
+<circle class="dot" cx="466.5" cy="267.0" r="5"><title>ep_Ningbo2019Lekima_s1 (10척)  ρ=1.19  절감 +3.3%</title></circle>
+<circle class="dot" cx="270.5" cy="297.9" r="5"><title>ep_Ningbo2019Tapah_s1 (16척)  ρ=0.75  절감 +0.3%</title></circle>
+<circle class="dot" cx="483.8" cy="282.4" r="5"><title>ep_Ningbo2022Muifa_s1 (11척)  ρ=1.23  절감 +1.8%</title></circle>
+<circle class="dot" cx="264.2" cy="314.8" r="5"><title>ep_Ningbo2026Champi_s1 (15척)  ρ=0.74  절감 -1.3%</title></circle>
+<circle class="dot" cx="303.7" cy="229.0" r="5"><title>ep_Osaka2019Krosa_s1 (12척)  ρ=0.83  절감 +7.0%</title></circle>
+<circle class="dot" cx="416.2" cy="121.3" r="5"><title>ep_Osaka2023Lan_s1 (19척)  ρ=1.08  절감 +17.5%</title></circle>
+<circle class="dot" cx="350.9" cy="222.4" r="5"><title>ep_Shanghai2019Mitag_s1 (17척)  ρ=0.94  절감 +7.7%</title></circle>
+<circle class="dot" cx="358.9" cy="242.2" r="5"><title>ep_Shanghai2022Muifa_s1 (18척)  ρ=0.95  절감 +5.7%</title></circle>
+<circle class="dot" cx="364.6" cy="240.8" r="5"><title>ep_Shanghai2025Comay_s1 (19척)  ρ=0.97  절감 +5.9%</title></circle>
+<circle class="dot" cx="699.9" cy="93.1" r="5"><title>ep_Shanghai2026Champi_s1 (15척)  ρ=1.72  절감 +20.2%</title></circle>
+<circle class="dot" cx="144.9" cy="297.0" r="5"><title>ep_Tokyo2019Hagibi_s1 (15척)  ρ=0.47  절감 +0.4%</title></circle>
+<circle class="dot" cx="136.7" cy="305.4" r="5"><title>ep_Tokyo2026Dujuan_s1 (14척)  ρ=0.45  절감 -0.4%</title></circle>
+<circle class="dot" cx="296.6" cy="264.8" r="5"><title>ep_Xiamen2021Lupit_s1 (12척)  ρ=0.81  절감 +3.5%</title></circle>
+<circle class="dot" cx="550.2" cy="197.6" r="5"><title>ep_Xiamen2023Haikui_s1 (19척)  ρ=1.38  절감 +10.1%</title></circle>
+<circle class="dot" cx="173.1" cy="294.4" r="5"><title>ep_Xiamen2025Fungwo_s1 (16척)  ρ=0.54  절감 +0.7%</title></circle>
+<circle class="dot" cx="169.3" cy="223.7" r="5"><title>ep_Yokohama2020Chanho_s1 (16척)  ρ=0.53  절감 +7.5%</title></circle>
+<line class="ax" x1="68" y1="404" x2="736" y2="404"/>
+<line class="ax" x1="68" y1="44" x2="68" y2="404"/>
+<text class="ti" x="68" y="24">혼잡도가 높을 때만 SAA 가 이득을 낸다 (실측 33건)</text>
+<text class="lb" x="402" y="446" text-anchor="middle">혼잡도 ρ = 총작업시간 / 복구 후 가용 크레인시간</text>
+<text class="lb" transform="translate(16,224) rotate(-90)" text-anchor="middle">FCFS 대비 SAA 절감률</text>
+<text class="tl" x="736" y="34" text-anchor="end">절감% = -7.7 + 13.1ρ   r=0.71  t=5.66  n=33</text>
+</svg>

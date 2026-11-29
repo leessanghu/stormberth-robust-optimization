@@ -19,6 +19,7 @@ python 3-model/verify/real33.py      # 실측 33건 주 결과  -> output/result
 python 3-model/verify/milp_agg.py    # MILP 검산 집계     -> output/milp_verify.csv
 python 3-model/verify/rho_cont.py    # 혼잡도 회귀
 python 3-model/verify/parse_hours.py # 총 재항시간 합계
+python 3-model/verify/rho_plot.py    # 산점도 그림   -> docs/figures/rho-saa.svg
 ```
 
 ---
@@ -42,6 +43,7 @@ python 3-model/verify/parse_hours.py # 총 재항시간 합계
 | `milp_agg.py` | MILP 결과를 최적증명/시간초과로 나눠 집계 |
 | `rho_cont.py` | 절감률을 혼잡도 ρ 에 회귀 |
 | `parse_hours.py` | 방법별 총 재항시간 합계 |
+| `rho_plot.py` | 혼잡도-절감률 산점도를 SVG 로 그린다 -> `docs/figures/rho-saa.svg` |
 
 ### 실험 실행 스크립트 (오래 걸림)
 
