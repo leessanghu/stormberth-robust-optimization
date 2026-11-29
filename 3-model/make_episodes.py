@@ -155,7 +155,10 @@ def find_episodes() -> list[dict]:
         if any(d not in ser for d in win):
             continue
         bases = [baseline(ser, d) for d in win]
-        if any(b != b for b in bases):
+        # NaN 뿐 아니라 0 도 막아야 한다. 아래 peak 계산이 bases 로 나누기 때문이다.
+        # portcalls(전체 선종)로는 0 이 거의 없어 안 터지지만,
+        # portcalls_container 로 바꾸면 하루 0 척인 날이 있어 ZeroDivisionError 가 난다.
+        if any(b != b or b <= 0 for b in bases):
             continue
         base = sum(bases) / 3.0
         obs = [ser[d] for d in win]
