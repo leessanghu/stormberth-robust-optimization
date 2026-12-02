@@ -11,7 +11,7 @@
         19개 항만 164개 에피소드를 한 회귀에서 추정한다.
     [스케줄링, 6~13페이지]
         항만 1개씩 독립적으로. 인스턴스 1개 = 항만 1곳 x 태풍 1개 이고,
-        33개 인스턴스를 각각 따로 푼다. 항만 간 연계(환적, 선박 재배분)는 없다.
+        51개 인스턴스(4-backlog)를 각각 따로 푼다. 항만 간 연계(환적, 선박 재배분)는 없다.
         계획 수립도 평가도 인스턴스 안에서 끝난다.
 
 주의:
@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT / "2-port" / "scripts"))
 import pandas as pd
 from panel_did import PANEL, MIN_CONT
 
-INST = ROOT / "3-model" / "instances"
+INST = ROOT / "4-backlog" / "instances"
 
 
 def validation_scope() -> None:
@@ -53,20 +53,19 @@ def validation_scope() -> None:
 
 
 def model_scope() -> None:
-    files = sorted(f for f in INST.glob("ep_*.json")
-                   if not f.name.endswith(".real.json"))
-    synth = sorted(f for f in INST.glob("sample_*.json")
+    files = sorted(f for f in INST.glob("bk_*.json")
                    if not f.name.endswith(".real.json"))
     ports, storms = Counter(), set()
-    vessels, berths, cranes, horizon, reopen = 0, set(), set(), set(), set()
+    vessels, backlog, berths, cranes, horizon, reopen = 0, 0, set(), set(), set(), set()
     for f in files:
         d = json.loads(f.read_text())
         ports[d["meta"]["port"]] += 1
         storms.add(d["meta"]["storm"])
         vessels += len(d["vessels"])
+        backlog += d["meta"]["n_backlog"]
         berths.add(len(d["berths"]))
         cranes.add(d["cranes"]["total"])
-        horizon.add(d["horizon_h"])
+        horizon.add(d["horizon_h"] - d["recovery"]["t_reopen_h"])
         reopen.add(d["recovery"]["t_reopen_h"])
 
     print()
@@ -74,11 +73,10 @@ def model_scope() -> None:
     print("[2] 스케줄링 (6~13페이지) — 항만 1개씩 독립적으로")
     print("=" * 70)
     print(f"  인스턴스        : {len(files)}개 (1개 = 항만 1곳 x 태풍 1개)")
-    print(f"  별도 합성 표본  : {len(synth)}개 (혼잡도 sweep 용, 실제 항만 아님)")
     print(f"  등장 항만       : {len(ports)}개   /  등장 태풍 : {len(storms)}개")
-    print(f"  선박            : {vessels}척")
+    print(f"  선박            : {vessels}척 (그중 재개 시각 대기 백로그 {backlog}척)")
     print(f"  선석 / 크레인   : {sorted(berths)} / {sorted(cranes)}  (모든 인스턴스 동일)")
-    print(f"  계획 구간       : {sorted(horizon)} 시간  (모든 인스턴스 동일)")
+    print(f"  계획 구간       : 재개 후 {sorted(horizon)} 시간  (모든 인스턴스 동일)")
     print(f"  재개 시각       : {sorted(reopen)} 시간  (폐쇄일수에 따라 다름)")
     print()
     print(f"  {'항만':<14}{'인스턴스':>8}")
@@ -98,9 +96,9 @@ def main() -> None:
     print("[3] 한 줄 정리")
     print("=" * 70)
     print("  태풍 영향 분석은 여러 항만을 묶어서 (항만 19개, 한 회귀),")
-    print("  스케줄링은 항만 1곳씩 따로 푼다 (인스턴스 33개, 각각 독립).")
+    print("  스케줄링은 항만 1곳씩 따로 푼다 (인스턴스 51개, 각각 독립).")
     print("  계획 수립도 평가도 인스턴스 안에서 끝난다.")
-    print("  결과는 33개 인스턴스에 걸친 평균과 대응 t검정으로 보고한다.")
+    print("  결과는 51개 인스턴스에 걸친 평균과 대응 t검정으로 보고한다.")
 
 
 if __name__ == "__main__":

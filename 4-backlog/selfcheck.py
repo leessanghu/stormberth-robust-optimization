@@ -14,7 +14,7 @@
 
 인스턴스 자체도 본다.
   I1 백로그 선박은 sched_h < 재개 시각
-  I2 선박 수 = 백로그 + 재개후, 도착 = 예정 (지터 없음)
+  I2 선박 수 = 백로그 + 재개후, 도착 = 예정
   I3 rho 가 meta 와 일치
 
 실행:  python 4-backlog/selfcheck.py [--n 8]
@@ -42,7 +42,7 @@ def check_instance(inst):
     nb = sum(1 for v in V if v["sched_h"] < t0)
     ck(nb == m["n_backlog"], f"{I} I1 백로그 수 {nb} != meta {m['n_backlog']}")
     ck(len(V) == m["n_backlog"] + m["n_post"], f"{I} I2a 선박 수 불일치")
-    ck(all(abs(v["arrival_h"] - v["sched_h"]) < 1e-9 for v in V), f"{I} I2b 도착 != 예정 (지터)")
+    ck(all(abs(v["arrival_h"] - v["sched_h"]) < 1e-9 for v in V), f"{I} I2b 도착 != 예정")
     rho = (sum(v["workload_t"] for v in V) / R) / (Q * (inst["horizon_h"] - t0))
     ck(abs(rho - m["rho"]) < 5e-3, f"{I} I3 rho {rho:.3f} != meta {m['rho']}")
     ck(all(v["sched_h"] <= V[k + 1]["sched_h"] + 1e-9 for k, v in enumerate(V[:-1])),
