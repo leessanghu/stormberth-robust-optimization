@@ -1,8 +1,12 @@
-# Robust Berth & Quay Crane Scheduling for Post-Typhoon Port Recovery
+# Berth & Quay Crane Scheduling for Post-Typhoon Backlog Clearance
 
-태풍 이후 밀린 선박(backlog)을 가장 빨리 해소하는 **선석·크레인 통합 스케줄링** 연구입니다.
-태풍이 항만을 얼마나 오래 멈추는지를 실측해 운영 시나리오를 만들고,
-도착 시각이 불확실한 상태에서 총 재항시간을 줄이는 배정을 찾습니다.
+태풍 이후 선박 Backlog 해소를 위한 **선석·안벽크레인 통합 스케줄링** 연구입니다.
+태풍이 항만을 얼마나 오래 멈추는지를 실측해 밀린 선박(backlog)을 복원하고,
+기존 스케줄 순서를 지키면서 선석·크레인 배정만 바꿔 총 재항시간을 줄입니다.
+
+> 최신 결과는 [`4-backlog/`](4-backlog/) 에 있습니다 — 실측 51건에서 FCFS 대비 −12.1%
+> (t = 10.42, 50/51). 아래 핵심 결과 2·3 은 백로그를 복원하기 전, 도착 불확실성을 넣었던
+> `3-model` 33건 기준입니다.
 
 ---
 
