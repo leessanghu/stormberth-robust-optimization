@@ -287,7 +287,7 @@ SAA                  990.7    1025.7      22.5     7.72
 로버스트                 996.3    1038.1      20.9     3.53
 완전정보                 973.0    1013.2      20.7    11.56
 
-저장: /private/tmp/claude-501/-Users-isanghu-Desktop-stormberth-robust-optimization/71b12be1-3611-4c0c-b128-822ae2ccc446/scratchpad/allfour/3-model/output/results.csv
+저장: <scratch>/allfour/3-model/output/results.csv
 
 [정리 점검 ①] 완전정보 <= SAA  — 진짜 하한. 깨지면 버그
   OK  ep_Busan2019Tapah_s1: 완전정보 160.3 <= SAA 171.5
