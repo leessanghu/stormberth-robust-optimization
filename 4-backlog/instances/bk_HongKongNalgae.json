@@ -1,0 +1,470 @@
+{
+ "id": "bk_HongKongNalgae",
+ "meta": {
+  "port": "Hong Kong",
+  "storm": "NALGAE",
+  "date": "2022-10-25",
+  "base_calls": 36.5,
+  "n_closed": 2,
+  "deficit_calls": 73.0,
+  "surge_calls": 108.0,
+  "backlog_calls": 73.0,
+  "recov": "1.48",
+  "peak_day": 1,
+  "h34": 18.0,
+  "dist_km": 156.0,
+  "share": 0.2092,
+  "n_backlog": 15,
+  "n_post": 31,
+  "rho": 1.113,
+  "source": "4-backlog/backlog.py (PortWatch + 1-typhoon 노출)"
+ },
+ "berths": [
+  {
+   "id": "B1",
+   "length_m": 400,
+   "q_max": 4
+  },
+  {
+   "id": "B2",
+   "length_m": 400,
+   "q_max": 4
+  },
+  {
+   "id": "B3",
+   "length_m": 350,
+   "q_max": 4
+  },
+  {
+   "id": "B4",
+   "length_m": 300,
+   "q_max": 4
+  }
+ ],
+ "cranes": {
+  "total": 12,
+  "rate_tph": 390.0
+ },
+ "vessels": [
+  {
+   "sched_h": 1.6,
+   "arrival_h": 1.6,
+   "loa_m": 200,
+   "workload_t": 5071.7,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V01"
+  },
+  {
+   "sched_h": 4.8,
+   "arrival_h": 4.8,
+   "loa_m": 330,
+   "workload_t": 9976.9,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V02"
+  },
+  {
+   "sched_h": 8.0,
+   "arrival_h": 8.0,
+   "loa_m": 330,
+   "workload_t": 6409.6,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V03"
+  },
+  {
+   "sched_h": 11.2,
+   "arrival_h": 11.2,
+   "loa_m": 250,
+   "workload_t": 6387.0,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V04"
+  },
+  {
+   "sched_h": 14.4,
+   "arrival_h": 14.4,
+   "loa_m": 330,
+   "workload_t": 6435.1,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V05"
+  },
+  {
+   "sched_h": 17.6,
+   "arrival_h": 17.6,
+   "loa_m": 200,
+   "workload_t": 11644.7,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V06"
+  },
+  {
+   "sched_h": 20.8,
+   "arrival_h": 20.8,
+   "loa_m": 330,
+   "workload_t": 3888.6,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V07"
+  },
+  {
+   "sched_h": 24.0,
+   "arrival_h": 24.0,
+   "loa_m": 250,
+   "workload_t": 22740.3,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V08"
+  },
+  {
+   "sched_h": 27.2,
+   "arrival_h": 27.2,
+   "loa_m": 250,
+   "workload_t": 7789.9,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V09"
+  },
+  {
+   "sched_h": 30.4,
+   "arrival_h": 30.4,
+   "loa_m": 250,
+   "workload_t": 5332.3,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V10"
+  },
+  {
+   "sched_h": 33.6,
+   "arrival_h": 33.6,
+   "loa_m": 250,
+   "workload_t": 2079.1,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V11"
+  },
+  {
+   "sched_h": 36.8,
+   "arrival_h": 36.8,
+   "loa_m": 330,
+   "workload_t": 8107.5,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V12"
+  },
+  {
+   "sched_h": 40.0,
+   "arrival_h": 40.0,
+   "loa_m": 294,
+   "workload_t": 4606.2,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V13"
+  },
+  {
+   "sched_h": 43.2,
+   "arrival_h": 43.2,
+   "loa_m": 294,
+   "workload_t": 14818.0,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V14"
+  },
+  {
+   "sched_h": 46.4,
+   "arrival_h": 46.4,
+   "loa_m": 250,
+   "workload_t": 33943.3,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V15"
+  },
+  {
+   "sched_h": 49.55,
+   "arrival_h": 49.55,
+   "loa_m": 330,
+   "workload_t": 2435.0,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V16"
+  },
+  {
+   "sched_h": 52.65,
+   "arrival_h": 52.65,
+   "loa_m": 200,
+   "workload_t": 13091.2,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V17"
+  },
+  {
+   "sched_h": 55.74,
+   "arrival_h": 55.74,
+   "loa_m": 250,
+   "workload_t": 2903.9,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V18"
+  },
+  {
+   "sched_h": 58.84,
+   "arrival_h": 58.84,
+   "loa_m": 330,
+   "workload_t": 7376.8,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V19"
+  },
+  {
+   "sched_h": 61.94,
+   "arrival_h": 61.94,
+   "loa_m": 294,
+   "workload_t": 5528.3,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V20"
+  },
+  {
+   "sched_h": 65.03,
+   "arrival_h": 65.03,
+   "loa_m": 330,
+   "workload_t": 17117.7,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V21"
+  },
+  {
+   "sched_h": 68.13,
+   "arrival_h": 68.13,
+   "loa_m": 200,
+   "workload_t": 18625.0,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V22"
+  },
+  {
+   "sched_h": 71.23,
+   "arrival_h": 71.23,
+   "loa_m": 330,
+   "workload_t": 10319.0,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V23"
+  },
+  {
+   "sched_h": 74.32,
+   "arrival_h": 74.32,
+   "loa_m": 330,
+   "workload_t": 18077.0,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V24"
+  },
+  {
+   "sched_h": 77.42,
+   "arrival_h": 77.42,
+   "loa_m": 200,
+   "workload_t": 13121.2,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V25"
+  },
+  {
+   "sched_h": 80.52,
+   "arrival_h": 80.52,
+   "loa_m": 330,
+   "workload_t": 2794.1,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V26"
+  },
+  {
+   "sched_h": 83.61,
+   "arrival_h": 83.61,
+   "loa_m": 250,
+   "workload_t": 3841.9,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V27"
+  },
+  {
+   "sched_h": 86.71,
+   "arrival_h": 86.71,
+   "loa_m": 330,
+   "workload_t": 5850.2,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V28"
+  },
+  {
+   "sched_h": 89.81,
+   "arrival_h": 89.81,
+   "loa_m": 330,
+   "workload_t": 7856.5,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V29"
+  },
+  {
+   "sched_h": 92.9,
+   "arrival_h": 92.9,
+   "loa_m": 200,
+   "workload_t": 19180.0,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V30"
+  },
+  {
+   "sched_h": 96.0,
+   "arrival_h": 96.0,
+   "loa_m": 200,
+   "workload_t": 4450.7,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V31"
+  },
+  {
+   "sched_h": 99.1,
+   "arrival_h": 99.1,
+   "loa_m": 250,
+   "workload_t": 16494.3,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V32"
+  },
+  {
+   "sched_h": 102.19,
+   "arrival_h": 102.19,
+   "loa_m": 330,
+   "workload_t": 10790.0,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V33"
+  },
+  {
+   "sched_h": 105.29,
+   "arrival_h": 105.29,
+   "loa_m": 200,
+   "workload_t": 25472.9,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V34"
+  },
+  {
+   "sched_h": 108.39,
+   "arrival_h": 108.39,
+   "loa_m": 294,
+   "workload_t": 7703.9,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V35"
+  },
+  {
+   "sched_h": 111.48,
+   "arrival_h": 111.48,
+   "loa_m": 294,
+   "workload_t": 1983.5,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V36"
+  },
+  {
+   "sched_h": 114.58,
+   "arrival_h": 114.58,
+   "loa_m": 250,
+   "workload_t": 4030.9,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V37"
+  },
+  {
+   "sched_h": 117.68,
+   "arrival_h": 117.68,
+   "loa_m": 330,
+   "workload_t": 15923.7,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V38"
+  },
+  {
+   "sched_h": 120.77,
+   "arrival_h": 120.77,
+   "loa_m": 330,
+   "workload_t": 2039.9,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V39"
+  },
+  {
+   "sched_h": 123.87,
+   "arrival_h": 123.87,
+   "loa_m": 250,
+   "workload_t": 4377.6,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V40"
+  },
+  {
+   "sched_h": 126.97,
+   "arrival_h": 126.97,
+   "loa_m": 294,
+   "workload_t": 25830.6,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V41"
+  },
+  {
+   "sched_h": 130.06,
+   "arrival_h": 130.06,
+   "loa_m": 294,
+   "workload_t": 6214.2,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V42"
+  },
+  {
+   "sched_h": 133.16,
+   "arrival_h": 133.16,
+   "loa_m": 330,
+   "workload_t": 2728.7,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V43"
+  },
+  {
+   "sched_h": 136.26,
+   "arrival_h": 136.26,
+   "loa_m": 294,
+   "workload_t": 2030.2,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V44"
+  },
+  {
+   "sched_h": 139.35,
+   "arrival_h": 139.35,
+   "loa_m": 294,
+   "workload_t": 7772.7,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V45"
+  },
+  {
+   "sched_h": 142.45,
+   "arrival_h": 142.45,
+   "loa_m": 200,
+   "workload_t": 64990.9,
+   "q_min": 1,
+   "q_max": 4,
+   "id": "V46"
+  }
+ ],
+ "recovery": {
+  "t_reopen_h": 48.0,
+  "kappa": 0.75,
+  "kappa_recover_h": 12.0
+ },
+ "horizon_h": 144.0
+}
