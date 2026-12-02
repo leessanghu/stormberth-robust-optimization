@@ -8,3 +8,6 @@ scipy>=1.11
 
 # config.yaml 읽기 (없으면 기본값으로 돌아가 비교가 불공정해짐)
 pyyaml>=6.0
+
+# 4-backlog/exact.py 만 쓴다. 변수 2,000개를 넘으면 학술 라이선스(~/gurobi.lic)가 필요하다
+# gurobipy>=12

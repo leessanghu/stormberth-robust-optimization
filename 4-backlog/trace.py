@@ -13,7 +13,7 @@ sys.path.insert(0, str(HERE))
 from compare import alloc, fcfs, search, fits, EPS   # noqa: E402
 
 
-def trace(inst, plan, work, dynamic):
+def trace(inst, plan, work, dynamic, raw=False):
     V = {v["id"]: v for v in inst["vessels"]}
     B = {b["id"]: b for b in inst["berths"]}
     rec, Q, rate = inst["recovery"], inst["cranes"]["total"], inst["cranes"]["rate_tph"]
@@ -56,7 +56,7 @@ def trace(inst, plan, work, dynamic):
         if wait:
             dt = min(dt, min(wait) - t)
         for i in active:
-            segs[i].append([round(t, 3), round(t + dt, 3), q[i]])
+            segs[i].append([t, t + dt, q[i]])     # 반올림은 영상용 출력에서만 한다
             rem[i] -= q[i] * rate * e * dt
         t += dt
         for b, i in list(busy.items()):
@@ -66,7 +66,15 @@ def trace(inst, plan, work, dynamic):
     for i in sorted(V, key=lambda x: V[x]["sched_h"]):
         if i not in out:
             continue
-        s = []                                     # 같은 크레인 수가 이어지면 합친다
+        if raw:
+            # 점검용: 합치지도 반올림하지도 않는다. 합치면 kappa 가 다른 구간이
+            # 하나로 뭉쳐 적분값이 달라지고, 반올림은 0.01h 씩 오차가 쌓인다.
+            ships.append({"id": i, "b": berth_of[i], "arr": V[i]["arrival_h"],
+                          "sched": V[i]["sched_h"], "w": V[i]["workload_t"],
+                          "loa": V[i]["loa_m"], "start": start[i], "end": out[i],
+                          "segs": [list(x) for x in segs[i]]})
+            continue
+        s = []                                     # 영상용: 같은 크레인 수가 이어지면 합친다
         for a, b_, qq in segs[i]:
             if s and s[-1][2] == qq and abs(s[-1][1] - a) < 1e-6:
                 s[-1][1] = b_
@@ -77,6 +85,8 @@ def trace(inst, plan, work, dynamic):
                       "loa": V[i]["loa_m"], "start": round(start[i], 2),
                       "end": round(out[i], 2), "segs": [[round(x, 2), round(y, 2), z] for x, y, z in s]})
     total = sum(out[i] - V[i]["arrival_h"] for i in V)
+    if raw:
+        return {"total": total, "makespan": max(out.values()), "ships": ships}
     return {"total": round(total, 1), "makespan": round(max(out.values()), 2), "ships": ships}
 
 

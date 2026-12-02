@@ -61,7 +61,7 @@ def alloc(active: list[str], w: dict, qmax: dict, Q: int) -> dict:
 
 
 # ── 2단계: 공용 복구 규칙 ──────────────────────────────────────────────────
-def simulate(inst: dict, plan: dict, work: dict, dynamic: bool) -> float:
+def simulate(inst: dict, plan: dict, work: dict, dynamic: bool, detail: bool = False):
     """1단계 결정 + 실현 작업량 -> 총 재항시간 Sum(출항 - 도착).
 
     사건 구동. 구간마다 크레인 수가 일정하고, 생산성 kappa 는 구간 시작 시각으로 잡는다.
@@ -86,7 +86,7 @@ def simulate(inst: dict, plan: dict, work: dict, dynamic: bool) -> float:
     while len(out) < len(V):
         guard += 1
         if guard > 20000:
-            return float("inf")
+            return (float("inf"),) * 3 if detail else float("inf")
         # 시작할 수 있는 배를 붙인다
         changed = True
         while changed:
@@ -128,7 +128,12 @@ def simulate(inst: dict, plan: dict, work: dict, dynamic: bool) -> float:
         for b, i in list(busy.items()):
             if i is not None and rem[i] <= EPS:
                 out[i] = t; busy[b] = None
-    return sum(out[i] - V[i]["arrival_h"] for i in V)
+    tot = sum(out[i] - V[i]["arrival_h"] for i in V)
+    if not detail:
+        return tot
+    # 재항 = 대기(도착~접안) + 작업(접안~출항). 대기가 우리가 줄이는 몫이다.
+    wait = sum(started[i] - V[i]["arrival_h"] for i in V)
+    return tot, wait, max(out.values())
 
 
 # ── 1단계: 계획 ────────────────────────────────────────────────────────────
@@ -202,6 +207,7 @@ def main():
     ap.add_argument("--iters", type=int, default=700)
     ap.add_argument("--restarts", type=int, default=4)
     ap.add_argument("--seed", type=int, default=20261202)
+    ap.add_argument("--noperfect", action="store_true")
     a = ap.parse_args()
 
     paths = sorted(p for p in glob.glob(str(INST / "bk_*.json")) if not p.endswith(".real.json"))
@@ -209,7 +215,7 @@ def main():
         paths = paths[:1]
     rows, t0 = [], time.perf_counter()
     print(f"{'인스턴스':<26}{'척':>4}{'백로그':>6}{'rho':>6}"
-          f"{'(1)FCFS':>10}{'(2)동적':>9}{'(3)최적':>9}{'(4)순서자유':>11}")
+          f"{'(1)FCFS':>10}{'(2)동적':>9}{'(3)최적':>9}{'(0)완전정보':>12}")
     for p in paths:
         inst = json.loads(pathlib.Path(p).read_text(encoding="utf-8"))
         reals = json.loads(pathlib.Path(p.replace(".json", ".real.json")).read_text())
@@ -224,41 +230,64 @@ def main():
         p4 = search(inst, p3, nominal, a.iters, a.seed, a.restarts, True)
 
         def ev(plan, dyn):
-            return st.mean(simulate(inst, plan, r["workload_t"], dyn) for r in reals)
-        v1, v2, v3, v4 = ev(p1, False), ev(p2, True), ev(p3, True), ev(p4, True)
+            d = [simulate(inst, plan, r["workload_t"], dyn, True) for r in reals]
+            return st.mean(x[0] for x in d), st.mean(x[1] for x in d), st.mean(x[2] for x in d)
+        (v1, w1, k1), (v2, w2, k2) = ev(p1, False), ev(p2, True)
+        (v3, w3, k3), (v4, w4, k4) = ev(p3, True), ev(p4, True)
+
+        # 완전정보: 실현값을 **미리 알고** 그 실현에 맞춰 계획한다.
+        # 최적해가 아니라 '같은 탐색에 선견지명만 준 것'이므로 최적성 갭이 아니다.
+        if not a.noperfect:
+            dp = []
+            for r in reals:
+                pp = search(inst, p2, r["workload_t"], a.iters, a.seed, a.restarts, False)
+                dp.append(simulate(inst, pp, r["workload_t"], True, True))
+            v0, w0, k0 = (st.mean(x[0] for x in dp), st.mean(x[1] for x in dp),
+                          st.mean(x[2] for x in dp))
+        else:
+            v0, w0, k0 = float("nan"), float("nan"), float("nan")
         m = inst["meta"]
         rows.append({"id": inst["id"], "port": m["port"], "storm": m["storm"],
                      "n": len(inst["vessels"]), "backlog": m["n_backlog"], "rho": m["rho"],
-                     "h34": m["h34"], "m1": v1, "m2": v2, "m3": v3, "m4": v4})
+                     "h34": m["h34"], "m1": v1, "m2": v2, "m3": v3, "m4": v4, "m0": v0,
+                     "w1": w1, "w2": w2, "w3": w3, "w0": w0,
+                     "k1": k1, "k2": k2, "k3": k3, "k0": k0})
         print(f"  {inst['id']:<24}{len(inst['vessels']):>4}{m['n_backlog']:>6}{m['rho']:>6.2f}"
-              f"{v1:>10.1f}{v2:>9.1f}{v3:>9.1f}{v4:>11.1f}", flush=True)
+              f"{v1:>10.1f}{v2:>9.1f}{v3:>9.1f}{v0:>10.1f}", flush=True)
 
-    print(f"\n{'='*92}\n인스턴스 {len(rows)}건 · 선박 {sum(r['n'] for r in rows)}척 "
+    print(f"\n{'='*100}\n인스턴스 {len(rows)}건 · 선박 {sum(r['n'] for r in rows)}척 "
           f"({time.perf_counter()-t0:.0f}초)\n")
-    lbl = {"m1": "(1) FCFS 크레인 4기 고정", "m2": "(2) FCFS 크레인 동적 균등",
-           "m3": "(3) 최적화 (순서 고정)", "m4": "(4) 순서까지 자유 [참고]"}
-    print(f"{'방법':<30}{'총 재항':>11}{'vs(1)':>9}{'평균절감%':>11}{'t':>7}{'이김':>9}")
-    for k in ("m1", "m2", "m3", "m4"):
+
+    def agg(k):
+        """총합, 인스턴스별 평균 절감률, t, 이긴 건수 — (1) 기준."""
         tot = sum(r[k] for r in rows)
         d = [(r["m1"] - r[k]) / r["m1"] * 100.0 for r in rows]
-        mu = st.mean(d)
-        sd = st.stdev(d) if len(d) > 1 else 0.0
+        mu = st.mean(d); sd = st.stdev(d) if len(d) > 1 else 0.0
         t = mu / (sd / len(d) ** 0.5) if sd > 0 else float("nan")
-        w = sum(1 for x in d if x > 1e-6)
+        return tot, mu, t, sum(1 for x in d if x > 1e-6)
+
+    lbl = {"m1": "(1) FCFS 크레인 4기 고정", "m2": "(2) FCFS 크레인 동적 균등",
+           "m3": "(3) 최적화 (순서 고정)", "m4": "(4) 순서까지 자유 [참고]",
+           "m0": "(0) 완전정보 [하한]"}
+    print("■ 총 재항시간 = 대기 + 작업")
+    print(f"{'방법':<30}{'총 재항':>11}{'vs(1)':>9}{'평균절감%':>11}{'t':>7}{'이김':>9}")
+    for k in ("m1", "m2", "m3", "m4", "m0"):
+        if any(r[k] != r[k] for r in rows):
+            continue
+        tot, mu, t, w = agg(k)
         print(f"{lbl[k]:<30}{tot:>10.1f}h{sum(r['m1'] for r in rows)-tot:>8.1f}h"
               f"{mu:>10.2f}%{t:>7.2f}{w:>6}/{len(rows)}")
 
-    def gap(x, y):
-        d = [(r[x] - r[y]) / r[x] * 100.0 for r in rows]
-        mu = st.mean(d); sd = st.stdev(d) if len(d) > 1 else 0.0
-        t = mu / (sd / len(d) ** 0.5) if sd > 0 else float("nan")
-        return mu, t, sum(1 for v in d if v > 1e-6)
-    print()
+    print("\n■ 기여 분해")
     for a_, b_, name in (("m1", "m2", "(2)-(1) 크레인을 옮길 수 있다는 것만으로"),
                          ("m2", "m3", "(3)-(2) 그 위에서 최적화해서"),
-                         ("m3", "m4", "(4)-(3) 순서 제약을 풀면 더")):
-        mu, t, w = gap(a_, b_)
-        print(f"  {name:<40}{mu:>7.2f}%  t={t:>5.2f}  {w}/{len(rows)}")
+                         ("m3", "m0", "(3)-(0) 완전정보를 더 줬다면 [선견지명의 값]")):
+        if any(r[b_] != r[b_] for r in rows):
+            continue
+        d = [(r[a_] - r[b_]) / r[a_] * 100.0 for r in rows]
+        mu = st.mean(d); sd = st.stdev(d) if len(d) > 1 else 0.0
+        t = mu / (sd / len(d) ** 0.5) if sd > 0 else float("nan")
+        print(f"  {name:<44}{mu:>7.2f}%  t={t:>5.2f}  {sum(1 for v in d if v > 1e-6)}/{len(rows)}")
 
     OUT.mkdir(exist_ok=True)
     f = OUT / "compare.csv"
