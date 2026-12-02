@@ -240,7 +240,10 @@ def main():
         if not a.noperfect:
             dp = []
             for r in reals:
-                pp = search(inst, p2, r["workload_t"], a.iters, a.seed, a.restarts, False)
+                # ③ 의 해에서 출발한다. ② 에서 출발하면 같은 예산으로 덜 탐색되어
+                # 닝보 MUIFA 에서 실현 30개 중 21개가 ③ 보다 나빴다 ('미리 알면 더 나빠짐').
+                # ③ 에서 출발하면 ⓪ 는 그 실현에서 ③ 이상만 나올 수 있다.
+                pp = search(inst, p3, r["workload_t"], a.iters, a.seed, a.restarts, False)
                 dp.append(simulate(inst, pp, r["workload_t"], True, True))
             v0, w0, k0 = (st.mean(x[0] for x in dp), st.mean(x[1] for x in dp),
                           st.mean(x[2] for x in dp))
