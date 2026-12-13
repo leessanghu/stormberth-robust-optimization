@@ -230,7 +230,7 @@ PortWatch가 세는 것은 도착이 아니라 접안이다.
 ### Colab (추천)
 
 [`notebooks/colab_walkthrough.ipynb`](notebooks/colab_walkthrough.ipynb)를 Colab에 올리고,
-첫 셀에서 이 저장소 ZIP(**Code → Download ZIP**)을 업로드한다. 1~5단계를 2~3분에 재현한다.
+첫 셀에서 이 저장소 ZIP(**Code → Download ZIP**)을 업로드한다. 1 ~ 5단계를 2, 3분에 재현한다.
 
 ### 로컬 전체 재현 (저장소 루트에서)
 
