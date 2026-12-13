@@ -3,7 +3,7 @@
 네 가지를 같은 인스턴스·같은 시뮬레이터로 돌린다. 순서는 ①②③ 모두 **기존 스케줄
 순서(sched_h)** 로 고정한다 (교수님 코멘트 5). ④만 그 제약을 풀어 대가를 잰다.
 
-  ① FCFS  정적      스케줄 순서, 먼저 비는 선석, 크레인 4기 고정
+  ① FCFS  정적      스케줄 순서, 먼저 비는 선석, 크레인 3기 고정 (12기 / 4선석)
   ② FCFS  동적 규칙  같은 배정, 크레인은 접안 중인 배에 균등 분배
   ③ 최적화 동적      선석 배정 + 배별 크레인 가중치를 탐색
   ④ 순서까지 자유    ③ 에 선석 안 순서 교환을 더한 것 (참고선)
@@ -14,11 +14,11 @@
 
 크레인 배분
 -----------
-① 은 배마다 4기를 쥐고 놓지 않는다. 12기뿐이라 **동시에 3척**이 한계이고,
-   선석이 비어 있어도 네 번째 배를 못 붙인다.
-② ③ 은 매 사건마다 접안 중인 배에 12기를 다시 나눈다. 네 선석이 모두 돈다.
+① 은 선석마다 3기(= 12기 / 4선석)를 배정해 두고 움직이지 않는다. 네 선석이 모두
+   돌지만, 한 선석이 비어도 그 3기는 옆 배로 못 간다.
+② ③ 은 매 사건마다 접안 중인 배에 12기를 다시 나눈다 (배당 최대 4기).
 
-실행:  python 4-backlog/compare.py [--one] [--iters N]
+실행:  python 4-backlog/compare.py [--one] [--iters N] [--beta 0.9 --noperfect]
 """
 from __future__ import annotations
 import argparse, csv, glob, json, math, pathlib, random, statistics as st, time
@@ -27,6 +27,13 @@ HERE = pathlib.Path(__file__).resolve().parent
 INST = HERE / "instances"
 OUT  = HERE / "output"
 EPS  = 1e-9
+# 크레인 간섭. 한 배에 q 기를 붙이면 처리율은 q * rate * BETA**(q-1).
+# 1.0 이면 간섭 없음(기본, 지금까지의 모든 결과). 민감도 분석에서만 바꾼다.
+BETA = 1.0
+
+
+def qeff(q: int) -> float:
+    return q * BETA ** (q - 1)
 
 
 # ── 크레인 배분 ────────────────────────────────────────────────────────────
@@ -61,10 +68,12 @@ def alloc(active: list[str], w: dict, qmax: dict, Q: int) -> dict:
 
 
 # ── 2단계: 공용 복구 규칙 ──────────────────────────────────────────────────
-def simulate(inst: dict, plan: dict, work: dict, dynamic: bool, detail: bool = False):
+def simulate(inst: dict, plan: dict, work: dict, dynamic: bool, detail: bool = False,
+             ships: bool = False):
     """1단계 결정 + 실현 작업량 -> 총 재항시간 Sum(출항 - 도착).
 
     사건 구동. 구간마다 크레인 수가 일정하고, 생산성 kappa 는 구간 시작 시각으로 잡는다.
+    ships=True 면 선박별 (접안 시각, 출항 시각) 두 dict 를 돌려준다 (cost/cost_wait.py).
     """
     V = {v["id"]: v for v in inst["vessels"]}
     B = {b["id"]: b for b in inst["berths"]}
@@ -72,6 +81,7 @@ def simulate(inst: dict, plan: dict, work: dict, dynamic: bool, detail: bool = F
     t0, kap, kh = rec["t_reopen_h"], rec["kappa"], rec.get("kappa_recover_h", 0.0)
     seq, w = plan["sequence"], plan["weight"]
     qmax = {i: min(V[i]["q_max"], B[b]["q_max"]) for b, s in seq.items() for i in s}
+    qfix = {i: min(qmax[i], static_q(inst)) for i in qmax}     # ① 의 고정 크레인 수
 
     def eff(t):
         return kap + (1.0 - kap) * min(max((t - t0) / kh, 0.0), 1.0) if kh > 0 else kap
@@ -86,6 +96,8 @@ def simulate(inst: dict, plan: dict, work: dict, dynamic: bool, detail: bool = F
     while len(out) < len(V):
         guard += 1
         if guard > 20000:
+            if ships:
+                raise RuntimeError(f"{inst['id']}: 시뮬레이션이 끝나지 않음")
             return (float("inf"),) * 3 if detail else float("inf")
         # 시작할 수 있는 배를 붙인다
         changed = True
@@ -98,8 +110,8 @@ def simulate(inst: dict, plan: dict, work: dict, dynamic: bool, detail: bool = F
                 if t + EPS < max(V[i]["arrival_h"], t0):
                     continue
                 if not dynamic:
-                    used = sum(qmax[j] for j in busy.values() if j is not None)
-                    if used + qmax[i] > Q:
+                    used = sum(qfix[j] for j in busy.values() if j is not None)
+                    if used + qfix[i] > Q:
                         continue
                 busy[b] = i; rem[i] = work[i]; started[i] = t
                 ptr[b] += 1; changed = True
@@ -110,10 +122,10 @@ def simulate(inst: dict, plan: dict, work: dict, dynamic: bool, detail: bool = F
                 break
             t = max(nxt and min(nxt), t + 1e-6)
             continue
-        q = {i: qmax[i] for i in active} if not dynamic else alloc(active, w, qmax, Q)
+        q = {i: qfix[i] for i in active} if not dynamic else alloc(active, w, qmax, Q)
         e = eff(t)
         # 다음 사건: 가장 먼저 끝나는 배, 또는 다음 도착
-        dts = [rem[i] / (q[i] * rate * e) for i in active]
+        dts = [rem[i] / (qeff(q[i]) * rate * e) for i in active]
         dt = min(dts)
         # 아직 **도착하지 않아서** 못 붙는 배만 다음 사건 후보다.
         # 정적일 때 크레인이 없어 막힌 배는 여기 넣으면 안 된다 — dt 가 0 으로 수렴해
@@ -123,17 +135,24 @@ def simulate(inst: dict, plan: dict, work: dict, dynamic: bool, detail: bool = F
         if waiting:
             dt = min(dt, min(waiting) - t)
         for i in active:
-            rem[i] -= q[i] * rate * e * dt
+            rem[i] -= qeff(q[i]) * rate * e * dt
         t += dt
         for b, i in list(busy.items()):
             if i is not None and rem[i] <= EPS:
                 out[i] = t; busy[b] = None
+    if ships:
+        return started, out
     tot = sum(out[i] - V[i]["arrival_h"] for i in V)
     if not detail:
         return tot
     # 재항 = 대기(도착~접안) + 작업(접안~출항). 대기가 우리가 줄이는 몫이다.
     wait = sum(started[i] - V[i]["arrival_h"] for i in V)
     return tot, wait, max(out.values())
+
+
+def static_q(inst: dict) -> int:
+    """① 정적 FCFS 의 선석당 고정 크레인 수 = 총 크레인 / 선석 수 (12 / 4 = 3)."""
+    return inst["cranes"]["total"] // len(inst["berths"])
 
 
 # ── 1단계: 계획 ────────────────────────────────────────────────────────────
@@ -152,6 +171,8 @@ def fcfs(inst: dict, dynamic: bool) -> dict:
     for i in sorted(V, key=lambda x: (V[x]["sched_h"], x)):
         b = min(F[i], key=lambda b: (free[b], b))
         qm = min(V[i]["q_max"], B[b]["q_max"])
+        if not dynamic:
+            qm = min(qm, static_q(inst))
         free[b] = max(free[b], V[i]["arrival_h"]) + V[i]["workload_t"] / (qm * rate)
         seq[b].append(i)
     return {"sequence": seq, "weight": {i: 1 for i in V}}
@@ -208,7 +229,10 @@ def main():
     ap.add_argument("--restarts", type=int, default=4)
     ap.add_argument("--seed", type=int, default=20261202)
     ap.add_argument("--noperfect", action="store_true")
+    ap.add_argument("--beta", type=float, default=1.0, help="크레인 간섭 (민감도 분석용)")
     a = ap.parse_args()
+    global BETA
+    BETA = a.beta
 
     paths = sorted(p for p in glob.glob(str(INST / "bk_*.json")) if not p.endswith(".real.json"))
     if a.one:
@@ -269,7 +293,7 @@ def main():
         t = mu / (sd / len(d) ** 0.5) if sd > 0 else float("nan")
         return tot, mu, t, sum(1 for x in d if x > 1e-6)
 
-    lbl = {"m1": "(1) FCFS 크레인 4기 고정", "m2": "(2) FCFS 크레인 동적 균등",
+    lbl = {"m1": "(1) FCFS 크레인 3기 고정", "m2": "(2) FCFS 크레인 동적 균등",
            "m3": "(3) 최적화 (순서 고정)", "m4": "(4) 순서까지 자유 [참고]",
            "m0": "(0) 완전정보 [하한]"}
     print("■ 총 재항시간 = 대기 + 작업")
@@ -293,7 +317,7 @@ def main():
         print(f"  {name:<44}{mu:>7.2f}%  t={t:>5.2f}  {sum(1 for v in d if v > 1e-6)}/{len(rows)}")
 
     OUT.mkdir(exist_ok=True)
-    f = OUT / "compare.csv"
+    f = OUT / ("compare.csv" if BETA == 1.0 else f"compare_beta{BETA:.2f}.csv")
     with open(f, "w", newline="", encoding="utf-8-sig") as fh:
         wtr = csv.DictWriter(fh, fieldnames=list(rows[0])); wtr.writeheader(); wtr.writerows(rows)
     print(f"\n저장: {f}")

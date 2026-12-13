@@ -10,7 +10,7 @@ import argparse, json, pathlib, statistics as st, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from compare import alloc, fcfs, search, fits, EPS   # noqa: E402
+from compare import alloc, fcfs, search, fits, static_q, qeff, EPS   # noqa: E402
 
 
 def trace(inst, plan, work, dynamic, raw=False):
@@ -20,6 +20,7 @@ def trace(inst, plan, work, dynamic, raw=False):
     t0, kap, kh = rec["t_reopen_h"], rec["kappa"], rec.get("kappa_recover_h", 0.0)
     seq, w = plan["sequence"], plan["weight"]
     qmax = {i: min(V[i]["q_max"], B[b]["q_max"]) for b, s in seq.items() for i in s}
+    qfix = {i: min(qmax[i], static_q(inst)) for i in qmax}
     eff = lambda t: kap + (1 - kap) * min(max((t - t0) / kh, 0.0), 1.0) if kh > 0 else kap
 
     ptr = {b: 0 for b in seq}; busy = {b: None for b in seq}
@@ -38,7 +39,7 @@ def trace(inst, plan, work, dynamic, raw=False):
                 i = s[ptr[b]]
                 if t + EPS < max(V[i]["arrival_h"], t0):
                     continue
-                if not dynamic and sum(qmax[j] for j in busy.values() if j) + qmax[i] > Q:
+                if not dynamic and sum(qfix[j] for j in busy.values() if j) + qfix[i] > Q:
                     continue
                 busy[b] = i; rem[i] = work[i]; start[i] = t; berth_of[i] = b
                 ptr[b] += 1; ch = True
@@ -48,16 +49,16 @@ def trace(inst, plan, work, dynamic, raw=False):
             if not nxt:
                 break
             t = max(min(nxt), t + 1e-6); continue
-        q = {i: qmax[i] for i in active} if not dynamic else alloc(active, w, qmax, Q)
+        q = {i: qfix[i] for i in active} if not dynamic else alloc(active, w, qmax, Q)
         e = eff(t)
-        dt = min(rem[i] / (q[i] * rate * e) for i in active)
+        dt = min(rem[i] / (qeff(q[i]) * rate * e) for i in active)
         wait = [v_ for b, s in seq.items() if ptr[b] < len(s) and busy[b] is None
                 for v_ in (max(V[s[ptr[b]]]["arrival_h"], t0),) if v_ > t + EPS]
         if wait:
             dt = min(dt, min(wait) - t)
         for i in active:
             segs[i].append([t, t + dt, q[i]])     # 반올림은 영상용 출력에서만 한다
-            rem[i] -= q[i] * rate * e * dt
+            rem[i] -= qeff(q[i]) * rate * e * dt
         t += dt
         for b, i in list(busy.items()):
             if i is not None and rem[i] <= EPS:
@@ -115,7 +116,7 @@ def main():
     f.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
     print(f"{inst['id']}  {m['port']} {m['storm']}  {len(inst['vessels'])}척 "
           f"백로그 {m['n_backlog']}  rho {m['rho']}  재개 {doc['t_reopen']:.0f}h")
-    for k, nm in (("m1", "(1) 4기 고정"), ("m2", "(2) 동적 균등"), ("m3", "(3) 최적화")):
+    for k, nm in (("m1", "(1) 3기 고정"), ("m2", "(2) 동적 균등"), ("m3", "(3) 최적화")):
         r = res[k]
         cc = [s["segs"][0][2] for s in r["ships"]]
         print(f"  {nm:<14} 총재항 {r['total']:>8.1f}h  해소 {r['makespan']:>6.1f}h  "

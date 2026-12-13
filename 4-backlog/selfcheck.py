@@ -9,7 +9,7 @@
   C6 시작 >= max(도착, 재개)
   C7 작업 보존: 적분(q * rate * kappa) == 작업량
   C8 선석 안 순서가 sched_h 순 (교수님 코멘트 5)
-  C9 정적 모드는 동시 3척 이하 (4기씩 x 3 = 12)
+  C9 정적 모드는 배마다 크레인 3기 고정 (12기 / 4선석), 동시 4척 이하
   C10 재항시간 = 대기 + 작업
 
 인스턴스 자체도 본다.
@@ -24,7 +24,7 @@ import argparse, glob, json, pathlib, sys, statistics as st
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from compare import alloc, fcfs, search, simulate, EPS        # noqa: E402
+from compare import alloc, fcfs, search, simulate, static_q, EPS  # noqa: E402
 from trace import trace                                       # noqa: E402
 
 EPSW = 1e-4
@@ -88,7 +88,10 @@ def check_plan(inst, res, dynamic, tag):
         ck(peak <= Q, f"{I} C9 정적 동시 크레인 {peak}")
         mx = max(sum(1 for s in S if s["start"] <= t < s["end"] - 1e-9)
                  for t in sorted({s["start"] for s in S}))
-        ck(mx <= 3, f"{I} C9 정적인데 동시 {mx}척")
+        ck(mx <= len(B), f"{I} C9 정적인데 동시 {mx}척")
+        qs = static_q(inst)
+        for s in S:
+            ck(all(q == qs for _, _, q in s["segs"]), f"{I} C9 정적인데 {s['id']} 크레인이 {qs}기가 아님")
 
     for b in B:                                    # C5 선석당 동시 1척, C8 순서
         q = sorted((s for s in S if s["b"] == b), key=lambda s: s["start"])
