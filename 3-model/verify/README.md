@@ -54,6 +54,33 @@ python 3-model/verify/rho_plot.py    # 산점도 그림   -> docs/figures/rho-sa
 
 > 이 둘은 `3-model/tasks/*/plan.py` 가 전부 구현된 상태에서만 돕니다.
 
+### 코멘트 4·5 진단 — 모형을 바꾼 근거
+
+중간발표 코멘트 4(도착 불확실성)와 5(기존 스케줄 순서)를 이 모형 위에서 직접
+시험한 것들입니다. 여기서 나온 결과가 `4-backlog/` 로 모형을 바꾼 이유입니다.
+원문은 [`docs/comment.md`](../../docs/comment.md), 최종 답변은
+[`docs/Q4`](../../docs/Q4/README.md) · [`docs/Q5`](../../docs/Q5/README.md) 에 있습니다.
+
+| 파일 | 묻는 것 | 결과 (33건) |
+|---|---|---|
+| `no_jitter.py` | 도착 지터를 빼면 SAA 의 이득이 사라지나 | 안 사라진다. 작업량 오차만 남겨도 SAA 가 이긴다 |
+| `swap_test.py` | 이득이 순서에서 오나 크레인에서 오나 | SAA 가 선석 56%·순서 18% 를 바꾼다. 크레인은 전원 4기 고정이라 변수가 아니었다 |
+| `crane_opt.py` | 크레인을 진짜 결정변수로 만들면 달라지나 | 이 모형에서는 크레인 추가분이 −0.23%. 이득이 거의 전부 순서에서 나온다 |
+| `order_limit.py` | 역전율 ≤ k% 제약을 걸면 이득이 남나 | k 를 조일수록 단조 감소. k=0(코멘트의 모형)에서 이득이 사라진다 |
+| `sched_order.py` | 기준을 도착순서가 아닌 기존 스케줄 순서로 바꾸면 | σ 를 키울수록 이득이 1.5% → 0.7% 로 줄어든다 |
+
+```bash
+python 3-model/verify/no_jitter.py   [--one]   # --one 은 1건 스모크
+python 3-model/verify/swap_test.py   [--one]
+python 3-model/verify/crane_opt.py   [--one]
+python 3-model/verify/order_limit.py [--one]
+python 3-model/verify/sched_order.py [--one]   # order_limit.py 를 재사용한다
+```
+
+출력은 `3-model/output/<이름>.csv` 로 간다 (추적하지 않음).
+`crane_opt.py` 가 드러낸 "크레인이 결정변수가 아니었다" 는 점이 최종 모형에서
+크레인 대수를 시간별 결정변수로 올린 직접적인 이유다.
+
 ---
 
 ## 핵심 숫자 — 어느 파일에서 나오나
