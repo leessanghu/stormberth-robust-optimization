@@ -11,3 +11,11 @@ __pycache__/
 3-model/output/*
 !3-model/output/results_real33.csv
 !3-model/output/milp_verify.csv
+
+# 작업 중·외부 PDF (중간보고서와 중간발표 자료만 추적한다)
+/발표자료.pdf
+/FCFS_대체_당위성.pdf
+
+# 레포 밖 산출물 — 저장소의 어떤 스크립트도 읽거나 만들지 않는다
+4-backlog/output/film_data.json
+2-port/output/episode_curves.csv
