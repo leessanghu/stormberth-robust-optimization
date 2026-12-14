@@ -223,7 +223,6 @@ PortWatch가 세는 것은 도착이 아니라 접안이다.
 ├── 4-backlog/        ★ 최종 — 백로그 복원 → 사례 51건 → ①②③⓪ 비교, MILP 하한
 │   └── cost/         대기시간·비용, 크레인 대수 민감도
 ├── docs/             결과 요약, 날짜 매칭, 데이터 수집 경위, Q1~Q5 답변
-├── notebooks/        Colab 따라 돌려보기
 ├── proposal/         제안서
 └── 항만최적화_중간보고서.pdf
 ```
@@ -232,12 +231,7 @@ PortWatch가 세는 것은 도착이 아니라 접안이다.
 
 ## 실행
 
-### Colab (추천)
-
-[`notebooks/colab_walkthrough.ipynb`](notebooks/colab_walkthrough.ipynb)를 Colab에 올리고,
-첫 셀에서 이 저장소 ZIP(**Code → Download ZIP**)을 업로드한다. 1 ~ 5단계를 2, 3분에 재현한다.
-
-### 로컬 전체 재현 (저장소 루트에서)
+저장소 루트에서 아래를 차례로 돌리면 1 ~ 5단계가 전부 재현된다.
 
 ```bash
 pip install -r requirements.txt
