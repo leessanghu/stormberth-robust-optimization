@@ -1,4 +1,4 @@
-"""fcfs"""
+"""fcfs — 도착 순서대로 배정하는 기준선."""
 from __future__ import annotations
 
 
@@ -26,7 +26,7 @@ def plan(inst, cfg, real=None):
     sequence = {b["id"]: [] for b in berths}
     cranes = {}
 
-    # 3. 크레인 정보와 선석별 초기 가용 시각 설
+    # 3. 크레인 정보와 선석별 초기 가용 시각 설정
     total_cranes = inst["cranes"]["total"]
     rate_tph = inst["cranes"]["rate_tph"] #rate_tph: 크레인 한 대의 시간당 처리
     reopen_h = inst["recovery"]["t_reopen_h"] #reopen_h: 항만이 다시 열리는 시각

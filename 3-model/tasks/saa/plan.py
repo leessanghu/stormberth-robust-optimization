@@ -12,7 +12,7 @@
   · nominal 은 K=1, 시나리오가 명목값 하나인 SAA 다  -> 차이는 '시나리오 집합'뿐
   · VSS = EEV(nominal) - RP(SAA)                    -> 불확실성을 모형에 넣는 가치
   · 완전정보(WS) <= SAA(RP) 는 Birge & Louveaux 의 하한이다. 깨지면 하네스 버그다.
-  · 주의: SAA <= nominal 은 **정리가 아니다.** 우리는 국소탐색을 쓰고, SAA 는
+  · 주의: SAA <= nominal 은 **정리가 아니다.** 국소탐색을 쓰고, SAA 는
     표본 K개로 세운 계획을 본 적 없는 실현으로 평가받는다. 지는 건이 섞이는 게 정상.
 
 지키는 규칙 (3-model/README.md)
@@ -55,7 +55,7 @@ def _mean(vals: list[float]) -> float:
 def _budget(cfg: dict | None) -> tuple[int, int, int]:
     """탐색 예산 (시드, 반복수, 재시작 수). 다섯 방법이 같은 값을 보도록 cfg 에서만 꺼낸다."""
     run = (cfg or {}).get("run") or {}
-    seed     = int(run.get("seed", _DEFAULT_SEED)) % 100000      # START.md 와 같은 변환
+    seed     = int(run.get("seed", _DEFAULT_SEED)) % 100000
     iters    = int(run.get("search_iters", _DEFAULT_ITERS))
     restarts = int(run.get("restarts", _DEFAULT_RESTARTS))
     return seed, iters, restarts
@@ -64,7 +64,7 @@ def _budget(cfg: dict | None) -> tuple[int, int, int]:
 def _lognorm_unit(rnd: random.Random, cv: float) -> float:
     """평균 1, 변동계수 cv 인 로그정규 난수.
 
-    ★ 함정: cv 를 로그정규의 sigma 에 그대로 넣으면 안 된다. 둘은 다른 값이다.
+    주의: cv 를 로그정규의 sigma 에 그대로 넣으면 안 된다. 둘은 다른 값이다.
         sigma = sqrt(ln(1 + cv^2))          <- 변환
         exp(-sigma^2/2) 를 곱해 평균 1 보존
     그냥 넣으면 cv 0.2 에서는 티가 안 나다가 cv 1.8 에서 작업량 평균이 5배가 된다.

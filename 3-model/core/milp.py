@@ -1,22 +1,20 @@
-"""★ 공용 제약 (1단계 MILP). MODEL.md 의 C1~C10 이 여기 한 번만 구현돼 있다.
+"""공용 제약 (1단계 MILP). MODEL.md 의 C1~C10 이 여기 한 번만 구현돼 있다.
 
 **제약은 모든 방법이 똑같다. 다른 건 목적함수와 시나리오 집합뿐이다.**
-그래서 담당자는 이 파일을 고치지 않는다. 고치면 모든 방법의 결과가 같이 바뀐다.
+사용법
 
-담당자가 하는 일은 두 줄이다.
-
-    sc = 내_시나리오_만들기(inst)              # 어떤 상황을 상정하는가
+    sc = make_scenarios(inst)              # 어떤 상황을 상정하는가
     model = build(inst, sc, mode="mean")      # mean = 평균, minmax = 최악
     return solve(model, cfg)
 
 솔버: pulp 4.2 에는 CBC 가 없다. scipy.optimize.milp (HiGHS 백엔드) 를 쓴다.
       scipy 가 이미 깔려 있으므로 추가 설치가 필요 없다.
 
-[한계 — 반드시 알고 쓸 것]
+[한계]
   · big-M 이접제약(C6) + 시간분할 변수(C7,C8) 때문에 **6척에서도 240초 안에
     최적성을 증명하지 못한다** (실측). 20~29척 실제 인스턴스는 못 푼다.
   · 그래서 본 실험은 core/planutil.local_search (휴리스틱) 로 돌린다.
-    이 파일은 (a) 보고서 수식과 코드를 1:1로 맞추고 (b) 작은 인스턴스에서
+    이 파일은 (a) MODEL.md 의 수식과 코드를 1:1로 맞추고 (b) 작은 인스턴스에서
     휴리스틱이 최적에서 얼마나 떨어지는지 재는 데 쓴다.
   · MILP 는 κ 를 상수로 본다. recourse 는 kappa_recover_h 에 걸쳐 회복시킨다.
     따라서 **모형 목적값 != recourse 평가값**. 비교는 언제나 평가값으로만 한다.
@@ -163,7 +161,7 @@ def build(inst: dict, scenarios: list[dict], mode: str = "mean", dt: float = 2.0
             add(d, -np.inf, 0)
 
     # 목적함수는 Σ D 이고 MODEL.md 는 Σ(D - a) 다. a 는 상수라 argmin 이 같다.
-    # 보고서에 쓸 값은 recourse 평가값이므로 이 상수는 신경쓰지 않는다.
+    # 비교에는 recourse 평가값만 쓰므로 이 상수는 무시한다.
     return {"A": vstack(rows).tocsc(), "lo": np.array(lo), "hi": np.array(hi),
             "c": cvec, "integrality": integ, "lb": lb, "ub": ub,
             "_meta": {"inst": inst, "X": X, "U": U, "SS": SS, "Kopt": Kopt,
@@ -174,7 +172,7 @@ def solve(model: dict, cfg: dict | None = None, verbose: bool = False):
     """푼다. 반환은 run_all 이 받는 1단계 형식 {"sequence", "cranes"}.
 
     cfg["run"]["time_limit_s"] 를 그대로 쓴다. 코드에 박지 말 것.
-    시간초과로 최적성이 증명 안 되면 **경고를 찍는다** — 보고서에 반드시 밝혀야 한다.
+    시간초과로 최적성이 증명 안 되면 **경고를 출력한다**.
     """
     run = (cfg or {}).get("run", {})
     tl  = float(run.get("time_limit_s", 60))
@@ -188,7 +186,7 @@ def solve(model: dict, cfg: dict | None = None, verbose: bool = False):
     if res.x is None:
         raise RuntimeError("MILP 해 없음: %s" % res.message)
     if "Optimal" not in str(res.message):
-        print("  ! MILP 최적성 미증명 (%s) — 보고서에 '시간제한 내 최선해'라고 밝힐 것"
+        print("  ! MILP 최적성 미증명 (%s) — 시간제한 내 최선해를 반환"
               % res.message.split(".")[0])
     x, inst = res.x, m["inst"]
     V, B = inst["vessels"], inst["berths"]

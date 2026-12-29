@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # IBTrACS 서태평양(WP) 베스트트랙을 내려받는다. 약 110MB, 가입 불필요.
-# 파일이 커서 git에 올리지 않으므로 각자 한 번 실행한다.
+# 파일이 커서 저장소에는 포함하지 않는다.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=data/ibtracs.WP.list.v04r01.csv

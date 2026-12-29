@@ -18,7 +18,7 @@ bound.py 는 크레인 풀을 빼서 하한만 준다. 여기서는 빼지 않�
     z[i][t] - z[i][t-1] <= st[i][t],  sum_t st[i][t] <= 1     연속 점유 (선점 금지)
     z[i][t] <= st[i][t] (t=0)
     q[i][t] <= 4 z[i][t],  q[i][t] >= z[i][t]
-    sum_i q[i][t] <= Q                     ★ 크레인 풀 — bound.py 가 뺀 바로 그 제약
+    sum_i q[i][t] <= Q                     크레인 풀 — bound.py 가 뺀 바로 그 제약
     sum_t q[i][t] * rate * kappa_t * DT >= w_i          작업 완료
     z[i][t] = 0  (t*DT < max(도착, 재개))
     c_i >= (t+1)*DT - M(1 - z[i][t]);  s_i <= t*DT + M(1 - z[i][t])

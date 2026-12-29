@@ -12,7 +12,7 @@ import statistics
 
 from core.planutil import local_search, score
 
-# 다른 방법의 계획도 후보로 넣을지. 기본은 꺼 둔다 (팀 합의 후 켤 것).
+# 다른 방법의 계획도 후보로 넣을지. 기본은 꺼 둔다.
 # 켜면 같은 실현에서 WS 가 그 방법들보다 나쁠 수 없게 되어,
 # 휴리스틱 운 때문에 '완전정보 <= SAA <= nominal' 점검이 깨지는 일을 막는다.
 USE_OTHER_PLANS = False

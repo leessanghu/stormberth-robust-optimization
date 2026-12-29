@@ -46,7 +46,7 @@ def _mean(vals: list[float]) -> float:
 def _budget(cfg: dict | None) -> tuple[int, int, int]:
     """탐색 예산 (시드, 반복수, 재시작 수). 다섯 방법이 같은 값을 보도록 cfg 에서만 꺼낸다."""
     run = (cfg or {}).get("run") or {}
-    seed     = int(run.get("seed", _DEFAULT_SEED)) % 100000      # START.md 와 같은 변환
+    seed     = int(run.get("seed", _DEFAULT_SEED)) % 100000
     iters    = int(run.get("search_iters", _DEFAULT_ITERS))
     restarts = int(run.get("restarts", _DEFAULT_RESTARTS))
     return seed, iters, restarts

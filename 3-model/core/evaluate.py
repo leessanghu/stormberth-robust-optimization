@@ -1,4 +1,4 @@
-"""실현된 일정 -> 지표. 보고서의 모든 숫자는 여기서만 나온다."""
+"""실현된 일정에서 평가 지표를 계산한다."""
 from __future__ import annotations
 
 def evaluate(inst: dict, sched: dict) -> dict:

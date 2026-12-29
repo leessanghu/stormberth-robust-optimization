@@ -3,7 +3,7 @@
 파생변수
   ratio(t)    = 실제 / 베이스라인           — 상대 활동량
   deficit(t)  = 베이스라인 - 실제           — 당일 미처리분
-  CD(t)       = Σ deficit                   — 누적 적체 (제안서의 backlog)
+  CD(t)       = Σ deficit                   — 누적 적체 (backlog)
   해소일수     = CD가 0 이하로 복귀한 첫 t   — Backlog Clearance Time
   peak CD      = 최대 누적 적체              — 적체 규모
 

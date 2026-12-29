@@ -1,13 +1,12 @@
-"""샘플 인스턴스 3개 + 실현 시나리오 생성 (팀원 A가 바로 테스트할 수 있게).
+"""합성 샘플 인스턴스 3개와 실현 시나리오를 만든다. 동작 확인용이다.
 
-정식 생성기는 팀원 B가 만든다 — 이건 1주차용 임시 픽스처다.
 실행:  python 3-model/make_samples.py
 """
 from __future__ import annotations
 import json, math, pathlib, random
 
 OUT = pathlib.Path(__file__).resolve().parent / "instances"
-RATE = 390.0        # t/h, 크레인 1기 (팀원 B가 확정)
+RATE = 390.0        # t/h, 크레인 1기
 W_MED = 10300.0     # 기항당 작업량 중앙값 — 부산 실측
 
 # ── 불확실성 두 가지를 반드시 구분한다 ──────────────────────────────────────

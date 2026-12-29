@@ -10,10 +10,10 @@ Bertsimas-Sim 예산 (The Price of Robustness, Oper. Res. 52(1), 2004)
   Γ = 0  -> nominal 과 같아진다
   Γ = n  -> 전부 흔들림. 지나치게 보수적
 
-  >> ★ 꼭짓점은 "ξ_i 중 최대 Γ개가 1, 나머지 0"인 0/1 벡터다.
-  >>    선박 25척에 Γ=3 이면 C(25,3) = 2,300 개라 전부는 못 넣는다. **표본**을 쓴다.
-  >>    따라서 이것은 엄밀한 Γ-로버스트가 아니라 **근사 Γ-로버스트**다.
-  >>    보고서에 반드시 그렇게 밝힌다. 정석인 행 생성(row generation)은 향후 과제.
+  꼭짓점은 "ξ_i 중 최대 Γ개가 1, 나머지 0"인 0/1 벡터다.
+  선박 25척에 Γ=3 이면 C(25,3) = 2,300 개라 전부는 못 넣는다. **표본**을 쓴다.
+  따라서 이것은 엄밀한 Γ-로버스트가 아니라 **근사 Γ-로버스트**다.
+  정확한 해법인 행 생성(row generation)은 쓰지 않았다.
 
 다른 방법과의 관계
   · SAA 와 정면으로 대비된다 — 같은 불확실성, 집합(max) 대 분포(평균)
@@ -47,7 +47,7 @@ _DEFAULT_HEAVY    = 1.20
 def _budget(cfg: dict | None) -> tuple[int, int, int]:
     """탐색 예산 (시드, 반복수, 재시작 수). 다섯 방법이 같은 값을 보도록 cfg 에서만 꺼낸다."""
     run = (cfg or {}).get("run") or {}
-    seed     = int(run.get("seed", _DEFAULT_SEED)) % 100000      # START.md 와 같은 변환
+    seed     = int(run.get("seed", _DEFAULT_SEED)) % 100000
     iters    = int(run.get("search_iters", _DEFAULT_ITERS))
     restarts = int(run.get("restarts", _DEFAULT_RESTARTS))
     return seed, iters, restarts
@@ -64,8 +64,8 @@ def gamma_vertices(inst: dict, gamma: int, n_vertex: int, seed: int,
     명목 시나리오를 항상 포함한다. ξ = 0 도 집합의 원소이므로 ( Σξ_i <= Γ 를
     만족한다 ) 빠뜨릴 이유가 없고, Γ=0 이면 nominal 과 정확히 같아진다.
 
-    ★ 어느 Γ척을 고르나 — 재개 시각에 가까운 배를 우선 후보로 둔다.
-      우리는 **최댓값**을 근사한다. 전체에서 균등하게 뽑으면 아무 데도 안 걸리는
+    어느 Γ척을 고르나 — 재개 시각에 가까운 배를 우선 후보로 둔다.
+      여기서는 **최댓값**을 근사한다. 전체에서 균등하게 뽑으면 아무 데도 안 걸리는
       꼭짓점이 섞여 max 를 과소평가하고, 그러면 방어가 헐거워진다.
       병목은 항만 재개 직후에 몰리므로 |a_i - t_reopen| 이 작은 쪽 절반을
       후보 풀로 삼는다. 균등 표본보다 치우쳤지만, 목적이 max 의 근사이므로

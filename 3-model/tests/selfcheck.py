@@ -1,9 +1,8 @@
-"""혼자서 내 plan.py 가 맞는지 확인한다. 다른 사람 코드가 없어도 된다.
+"""방법 하나의 plan.py 가 제약을 지키는지 확인한다.
 
     python 3-model/tests/selfcheck.py nominal
 
-통과 기준이 아니라 **진단**이다. X 가 뜨면 뭐가 왜 틀렸는지 알려준다.
-전부 O 가 나오면 run_all.py 로 넘어가면 된다.
+O 는 통과, X 는 위반이며 위반 내용을 함께 출력한다.
 """
 from __future__ import annotations
 import sys, glob, random, pathlib, importlib, traceback

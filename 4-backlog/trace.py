@@ -1,7 +1,7 @@
-"""한 인스턴스에서 ①②③ 의 실제 궤적을 뽑는다 — 영상용.
+"""한 인스턴스에서 ①②③ 의 선박별 궤적을 뽑는다 (시각화·검산용).
 
 simulate() 와 같은 규칙으로 돌리되, 배마다 (선석, 접안, 출항)과
-**구간별 크레인 수**를 기록한다. 영상은 이 기록만 보고 그린다.
+**구간별 크레인 수**를 기록한다.
 
 실행:  python 4-backlog/trace.py [--inst bk_NingboMuifa] [--out trace.json]
 """
@@ -57,7 +57,7 @@ def trace(inst, plan, work, dynamic, raw=False):
         if wait:
             dt = min(dt, min(wait) - t)
         for i in active:
-            segs[i].append([t, t + dt, q[i]])     # 반올림은 영상용 출력에서만 한다
+            segs[i].append([t, t + dt, q[i]])     # 반올림은 시각화용 출력에서만 한다
             rem[i] -= qeff(q[i]) * rate * e * dt
         t += dt
         for b, i in list(busy.items()):
@@ -75,7 +75,7 @@ def trace(inst, plan, work, dynamic, raw=False):
                           "loa": V[i]["loa_m"], "start": start[i], "end": out[i],
                           "segs": [list(x) for x in segs[i]]})
             continue
-        s = []                                     # 영상용: 같은 크레인 수가 이어지면 합친다
+        s = []                                     # 시각화용: 같은 크레인 수가 이어지면 합친다
         for a, b_, qq in segs[i]:
             if s and s[-1][2] == qq and abs(s[-1][1] - a) < 1e-6:
                 s[-1][1] = b_

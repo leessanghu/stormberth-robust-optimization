@@ -5,7 +5,7 @@
 3-model/core/milp.py 는 일반 BACAP 이라 "어느 배가 먼저냐"를 전부 이접제약으로
 놓는다. 6척에서도 240초 안에 최적성을 증명하지 못한다.
 
-여기서는 하나를 쓴다: **선석 안 순서가 sched_h 로 고정**이다 (교수님 코멘트 5).
+여기서는 하나를 쓴다: **선석 안 순서가 sched_h 로 고정**이다.
 그러면 순서를 고르는 이진변수가 통째로 사라지고, 남는 결정은 배정뿐이다.
 
 완화하는 것은 하나
@@ -95,7 +95,7 @@ def bound(inst: dict, limit: float):
                integrality=integ, bounds=Bounds(lb, ub),
                options={"time_limit": limit, "mip_rel_gap": 0.0, "presolve": True})
     el = time.perf_counter() - t
-    # ★ 하한으로 쓸 값은 res.fun 이 아니라 res.mip_dual_bound 다.
+    # 하한으로 쓸 값은 res.fun 이 아니라 res.mip_dual_bound 다.
     #   res.fun 은 솔버가 찾은 **가능해**이고, 시간 제한에 걸리면 최적이 아니다.
     #   mip_dual_bound 는 분기한정이 증명한 값이라 언제 멈춰도 유효한 하한이다.
     #   최적성이 증명되면 둘이 같아진다.
